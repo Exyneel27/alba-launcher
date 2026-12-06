@@ -1,0 +1,6 @@
+# L'APK se publie dans les Releases GitHub, jamais dans le dépôt ; aucun mapping ni clé ici.
+*.apk
+mapping.txt
+*.jks
+*.keystore
+keystore.properties

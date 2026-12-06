@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alba Launcher: a calm home screen for Android</title>
+  <meta name="description" content="An Android home screen built for your thumb. No ads, no trackers, 100% offline.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0f2a">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="fr" href="../">
+  <link rel="stylesheet" href="../assets/style.css?v=1.2.1">
+</head>
+<body>
+  <header class="wrap top">
+    <a class="brand" href="./"><img src="../assets/icon.svg" alt="" width="36" height="36">Alba</a>
+    <a class="lang" href="../" hreflang="fr" lang="fr">Français</a>
+  </header>
+
+  <main>
+    <div class="wrap hero">
+      <div>
+        <h1>A calm home screen, within thumb's reach.</h1>
+        <p>Your essential apps at the bottom of the screen, one gesture for everything else. A Focus mode designed with ADHD minds in mind.</p>
+        <p>No ads, no trackers, no Internet access.</p>
+        <div class="actions">
+          <a class="download" href="https://github.com/Exyneel27/alba-launcher/releases/download/v1.2/alba-launcher-1.2.apk">
+            Download Alba 1.2<small>APK for Android 12 and later, 3.8 MB</small>
+          </a>
+          <a href="#install">Step-by-step install</a>
+        </div>
+      </div>
+      <div class="phone">
+        <video id="demo" autoplay muted loop playsinline preload="metadata" poster="../assets/screens/en/accueil.webp"
+               aria-label="Demo: thumb gestures in Alba">
+          <source src="../assets/demo-en.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+
+    <section class="wrap" aria-labelledby="screens">
+      <h2 id="screens">What you'll see</h2>
+      <p class="lede">Real screenshots of Alba 1.2 on a Pixel 10, unedited. The interface follows your phone's language (French or English).</p>
+      <ul class="shots">
+        <li><img src="../assets/screens/en/accueil.webp" alt="Alba home screen: clock, 8 apps at the bottom, Daily / Focus pill" width="720" height="1616" loading="lazy">
+          <p><strong>Home</strong>8 fixed apps, under your thumb. The clock warms gently at dawn.</p></li>
+        <li><img src="../assets/screens/en/glisser.webp" alt="Slide and release on Camera: three shortcuts, “Take a selfie” hovered" width="720" height="1616" loading="lazy">
+          <p><strong>Slide &amp; release</strong>Touch an icon, slide up, release on an action.</p></li>
+        <li><img src="../assets/screens/en/focus.webp" alt="Focus mode: monochrome icons, current task and visual timer" width="720" height="1616" loading="lazy">
+          <p><strong>Focus</strong>One task, a timer that empties before your eyes, calmer colours.</p></li>
+        <li><img src="../assets/screens/en/tiroir.webp" alt="App drawer with alphabet rail" width="720" height="1616" loading="lazy">
+          <p><strong>Drawer</strong>Slide up. The A–Z rail follows your thumb.</p></li>
+        <li><img src="../assets/screens/en/recherche.webp" alt="Quick Search: 12*8+4 = 100 shown live above the bar" width="720" height="1616" loading="lazy">
+          <p><strong>Quick Search</strong>Slide down: the keyboard is already there. It does maths too.</p></li>
+      </ul>
+      <div class="rail" aria-hidden="true"><span></span></div>
+    </section>
+
+    <section class="wrap" id="download" aria-labelledby="download-title">
+      <h2 id="download-title">Download</h2>
+      <p class="lede">Alba is free, with no account and no ads. Check the file before installing it.</p>
+      <div class="get">
+      <div class="card">
+        <a class="download" href="https://github.com/Exyneel27/alba-launcher/releases/download/v1.2/alba-launcher-1.2.apk">
+          Download Alba 1.2<small>alba-launcher-1.2.apk, 3.8 MB</small>
+        </a>
+        <dl>
+          <div>
+            <dt>File SHA-256 fingerprint</dt>
+            <dd><span class="hash">156d2625c0a04a8e5fcb1c2465c56f28f2c0bff8586635d3217f382bd9778514</span></dd>
+          </div>
+          <div>
+            <dt>Signing certificate SHA-256 (the same for every version)</dt>
+            <dd><span class="hash">231d8ac99eb3aec0142dcd91ceb78961838c223e3b8d42a7b788b185903187c8</span></dd>
+          </div>
+          <div>
+            <dt>Check on a computer</dt>
+            <dd><pre><code>sha256sum alba-launcher-1.2.apk
+apksigner verify --print-certs \\
+  alba-launcher-1.2.apk</code></pre></dd>
+          </div>
+        </dl>
+      </div>
+      <div class="card news">
+        <h3>New in 1.2</h3>
+        <ul>
+          <li>Alba icons: calm silhouettes in a glass capsule. Original icons or an icon pack if you prefer.</li>
+          <li>Clock in 3 styles and 3 sizes.</li>
+          <li>Icons that respond under your finger, smoother transitions.</li>
+          <li>Interactive 4-step welcome, replayable any time.</li>
+        </ul>
+        <p>Android 12 to 17</p>
+        <p>Works with Obtainium, which can track new versions on Alba's behalf</p>
+      </div>
+      </div>
+    </section>
+
+    <section class="wrap" aria-labelledby="transparency">
+      <h2 id="transparency">Transparency</h2>
+      <p class="lede">What Alba does, what it doesn't, and how to check for yourself.</p>
+      <div class="facts">
+        <div>
+          <h3>No Internet connection</h3>
+          <p>Alba doesn't request the <code>INTERNET</code> permission, so Android blocks all network access. Nothing leaves your phone.</p>
+          <p>The three permissions it does request, and why:</p>
+          <ul class="perms">
+            <li><code>READ_CONTACTS</code><br>contact search, if you turn it on</li>
+            <li><code>POST_NOTIFICATIONS</code><br>timer end, intention reminder</li>
+            <li><code>SCHEDULE_EXACT_ALARM</code><br>on-time timer</li>
+          </ul>
+          <pre><code>aapt2 dump permissions \\
+  alba-launcher-1.2.apk</code></pre>
+        </div>
+        <div>
+          <h3>Why the source code is private</h3>
+          <p>To prevent copies being republished under another name with ads or trackers. One publisher, one signature.</p>
+          <p>You don't need the code to check what matters: permissions and signature can be read straight from the APK.</p>
+        </div>
+        <div id="install">
+          <h3>Install</h3>
+          <ol>
+            <li>Open the downloaded file and allow installs from your browser or file manager.</li>
+            <li>If Google Play Protect shows a warning, tap “More details”, then “Install anyway”. This is the usual warning for apps installed outside the Play Store.</li>
+            <li>Go back to your home screen and choose Alba as the default app.</li>
+          </ol>
+          <p>Alba doesn't check for updates itself, since it has no Internet access. Check back here from time to time, or let Obtainium track new versions.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>A problem or an idea? <a href="https://github.com/Exyneel27/alba-launcher/issues">Open an issue on GitHub</a>.</p>
+    <p>This page loads no external fonts, scripts or services.</p>
+  </footer>
+
+  <script>
+    // Mouvement réduit : la démonstration ne démarre que sur demande.
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const v = document.getElementById('demo');
+      v.removeAttribute('autoplay'); v.pause(); v.controls = true;
+    }
+    // Pilule de verre sous les captures (mobile) : position et longueur suivent le défilement.
+    const shots = document.querySelector('.shots'), rail = document.querySelector('.rail');
+    const sync = () => {
+      const max = shots.scrollWidth - shots.clientWidth;
+      rail.style.setProperty('--size', max > 0 ? shots.clientWidth / shots.scrollWidth : 1);
+      rail.style.setProperty('--pos', max > 0 ? shots.scrollLeft / max : 0);
+    };
+    shots.addEventListener('scroll', sync, { passive: true });
+    addEventListener('resize', sync);
+    sync();
+  </script>
+</body>
+</html>
