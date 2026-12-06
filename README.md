@@ -2,17 +2,73 @@
 
 <h1 align="center">Alba Launcher</h1>
 
+<p align="center">A calm Android home screen, built for your thumb.</p>
+
 <p align="center">
-A calm Android home screen, built for your thumb.<br>
-<a href="https://exyneel27.github.io/alba-launcher/en/"><strong>Website</strong></a> · <a href="https://exyneel27.github.io/alba-launcher/">Version française</a>
+<img src="https://img.shields.io/badge/Android-12%E2%80%9317-5e3b6c?style=flat-square" alt="Android 12–17">
+<img src="https://img.shields.io/badge/100%25-Offline-5e3b6c?style=flat-square" alt="100% Offline">
+<img src="https://img.shields.io/badge/Zero-Ads-5e3b6c?style=flat-square" alt="Zero Ads">
+<img src="https://img.shields.io/badge/APK-~3.8%20MB-5e3b6c?style=flat-square" alt="APK about 3.8 MB">
 </p>
 
-<p align="center"><img src="assets/demo.gif" width="280" alt="Demo: home screen, slide and release on Camera, Focus mode with a timer, app drawer, Quick Search calculating 12*8+4 = 100"></p>
+<p align="center">
+<a href="https://exyneel27.github.io/alba-launcher/en/">Website</a> ·
+<a href="README.fr.md">Version française</a> ·
+<a href="https://github.com/Exyneel27/alba-launcher/releases">Releases</a> ·
+<a href="https://github.com/Exyneel27/alba-launcher/issues">Report an issue</a>
+</p>
 
-- 8 essential apps anchored at the bottom, within thumb's reach, with a slide-and-release gesture for their shortcuts.
-- Slide up: app drawer with an A–Z rail. Slide down: Quick Search, keyboard ready, with a live calculator.
-- A Focus mode designed for ADHD: one task on screen, a visual timer, calmer colours, distracting apps step back.
-- No ads, no trackers, no Internet access.
+## Why Alba?
+
+Most launchers either pile on endless grids, widgets and ads, or strip everything down to a list of text.
+Alba keeps a familiar home screen, but places everything you need within reach of your thumb.
+Frosted glass is used sparingly so your wallpaper can breathe, and every transition follows your finger at 120 Hz.
+
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center" width="20%"><img src="assets/screens/en/accueil.webp" width="150" alt="Home screen with clock, 8 apps at the bottom and the Daily / Focus pill"></td>
+    <td align="center" width="20%"><img src="assets/screens/en/glisser.webp" width="150" alt="Slide and release on Camera showing three shortcuts"></td>
+    <td align="center" width="20%"><img src="assets/screens/en/focus.webp" width="150" alt="Focus space with a current task and a visual timer ring"></td>
+    <td align="center" width="20%"><img src="assets/screens/en/tiroir.webp" width="150" alt="App drawer with the A–Z scrubber and suggested apps"></td>
+    <td align="center" width="20%"><img src="assets/screens/en/recherche.webp" width="150" alt="Quick Search calculating 12*8+4 = 100"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Home</b><br><sub>8 apps under your thumb, clock tinted by the dawn</sub></td>
+    <td align="center"><b>Slide &amp; release</b><br><sub>Touch, slide up, release on an action</sub></td>
+    <td align="center"><b>Focus</b><br><sub>One task, a timer ring that empties</sub></td>
+    <td align="center"><b>Drawer</b><br><sub>A–Z scrubber, 4 likely apps</sub></td>
+    <td align="center"><b>Quick Search</b><br><sub>Apps, maths, ideas, contacts</sub></td>
+  </tr>
+</table>
+
+## Key features
+
+**One-hand ergonomics, adaptive layout**
+- 8 essential apps anchored at the bottom of the screen.
+- Clock in 3 styles and 3 sizes.
+- Left-handed mode: the A–Z scrubber, search results and shortcut pills move to your left thumb.
+- Two-column layout on foldables and large screens.
+
+**Slide & release**
+- Touch an app, slide up and release on one of its native shortcuts or on a sub-app, in one continuous gesture.
+- A light haptic tick each time the target changes.
+
+**Quiet drawer and Quick Search**
+- Slide up: a calm drawer with an A–Z scrubber under your thumb and your 4 most likely apps.
+- Slide down: Quick Search, keyboard ready and bar at thumb height, for apps, a live calculator, your captured ideas and, if you allow it, your contacts.
+
+**ADHD-friendly Focus space**
+- Switch spaces from the pill at the bottom, by hand or on a schedule.
+- Softened monochrome icons, a dimmed wallpaper, distracting apps step back.
+- A single task anchored on the home screen, with a visual timer and a gentle alert when it ends.
+- Stray ideas captured in one tap, to deal with later.
+- Before a distracting app, Alba asks how long: 5 or 15 minutes, or note an idea instead.
+
+**Dawn cycle and a gentle digest**
+- Glass and clock take on a soft glow in the morning and a dimmed amber in the evening, based on your phone's clock, with no location.
+- An optional evening summary of your day, without judgement. Everything stays on the phone.
 
 ## Download
 
