@@ -72,17 +72,17 @@ Frosted glass is used sparingly so your wallpaper can breathe, and every transit
 
 ## Download
 
-[**Alba 1.2.1** (APK, Android 12 to 17, 3.8 MB)](https://github.com/Exyneel27/alba-launcher/releases/tag/v1.2.1)
+[**Alba 1.2.2** (APK, Android 12 to 17, 3.8 MB)](https://github.com/Exyneel27/alba-launcher/releases/tag/v1.2.2)
 
 | | SHA-256 |
 |---|---|
-| `alba-launcher-1.2.1.apk` | `234373bf6b52f1bcfdfb06b0f710f9527cf1d04b3708098cae2e01c013aaa3d5` |
+| `alba-launcher-1.2.2.apk` | `58f7139fb7cc59d0f37dc83947d0802b5b0a2489782ee22596d2aa7b78fdcb03` |
 | Signing certificate | `231d8ac99eb3aec0142dcd91ceb78961838c223e3b8d42a7b788b185903187c8` |
 
 ```sh
-sha256sum alba-launcher-1.2.1.apk
-apksigner verify --print-certs alba-launcher-1.2.1.apk
-aapt2 dump permissions alba-launcher-1.2.1.apk
+sha256sum alba-launcher-1.2.2.apk
+apksigner verify --print-certs alba-launcher-1.2.2.apk
+aapt2 dump permissions alba-launcher-1.2.2.apk
 ```
 
 Alba doesn't check for updates itself, since it has no Internet access. Check the [Releases](https://github.com/Exyneel27/alba-launcher/releases) page from time to time, or let [Obtainium](https://github.com/ImranR98/Obtainium) track new versions.
