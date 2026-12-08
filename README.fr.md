@@ -87,6 +87,8 @@ aapt2 dump permissions alba-launcher-1.2.1.apk
 
 Alba ne cherche pas elle-même ses mises à jour, puisqu'elle n'a pas accès à Internet. Repassez de temps en temps sur la page des [versions](https://github.com/Exyneel27/alba-launcher/releases), ou laissez [Obtainium](https://github.com/ImranR98/Obtainium) suivre les nouvelles versions.
 
+Discussion et astuces sur [XDA Forums](https://xdaforums.com/t/app-12-alba-launcher-v1-2-thumb-first-calm-adhd-100-offline-no-internet-perm.4811721/).
+
 ## Transparence
 
 - **Aucune permission `INTERNET`** : Android interdit tout échange réseau à Alba. Permissions demandées : `READ_CONTACTS` (recherche de contacts, si vous l'activez), `POST_NOTIFICATIONS` (fin du minuteur, rappel d'intention), `SCHEDULE_EXACT_ALARM` (minuteur à l'heure exacte).
@@ -94,3 +96,7 @@ Alba ne cherche pas elle-même ses mises à jour, puisqu'elle n'a pas accès à 
 - **Installation** : si Google Play Protect affiche un avertissement, touchez « Plus de détails », puis « Installer quand même ».
 
 Un souci, une idée ? [Ouvrez un ticket](https://github.com/Exyneel27/alba-launcher/issues).
+
+## Contact
+
+Pour un bug ou une suggestion, [ouvrez un ticket](https://github.com/Exyneel27/alba-launcher/issues) : les autres pourront lire la réponse. Pour un échange privé : `albalauncher@proton.me`.
