@@ -8,7 +8,7 @@
 <img src="https://img.shields.io/badge/Android-12%E2%80%9317-5e3b6c?style=flat-square" alt="Android 12 à 17">
 <img src="https://img.shields.io/badge/100%25-hors%20ligne-5e3b6c?style=flat-square" alt="100 % hors ligne">
 <img src="https://img.shields.io/badge/z%C3%A9ro-pub-5e3b6c?style=flat-square" alt="Zéro pub">
-<img src="https://img.shields.io/badge/APK-~3%2C8%20Mo-5e3b6c?style=flat-square" alt="APK d'environ 3,8 Mo">
+<img src="https://img.shields.io/badge/APK-~3%2C7%20Mo-5e3b6c?style=flat-square" alt="APK d'environ 3,7 Mo">
 </p>
 
 <p align="center">
@@ -72,17 +72,17 @@ Le verre dépoli est utilisé avec parcimonie pour laisser respirer votre fond d
 
 ## Télécharger
 
-[**Alba 1.2.2** (APK, Android 12 à 17, 3,8 Mo)](https://github.com/Exyneel27/alba-launcher/releases/tag/v1.2.2)
+[**Alba 1.3.0** (APK, Android 12 à 17, 3,7 Mo)](https://github.com/Exyneel27/alba-launcher/releases/tag/v1.3.0)
 
 | | SHA-256 |
 |---|---|
-| `alba-launcher-1.2.2.apk` | `58f7139fb7cc59d0f37dc83947d0802b5b0a2489782ee22596d2aa7b78fdcb03` |
+| `alba-launcher-1.3.0.apk` | `5904722453d3de1cfb0aa05c01ac4e69aff23b3d3592e68123470eeca9f4f81d` |
 | Certificat de signature | `231d8ac99eb3aec0142dcd91ceb78961838c223e3b8d42a7b788b185903187c8` |
 
 ```sh
-sha256sum alba-launcher-1.2.2.apk
-apksigner verify --print-certs alba-launcher-1.2.2.apk
-aapt2 dump permissions alba-launcher-1.2.2.apk
+sha256sum alba-launcher-1.3.0.apk
+apksigner verify --print-certs alba-launcher-1.3.0.apk
+aapt2 dump permissions alba-launcher-1.3.0.apk
 ```
 
 Alba ne cherche pas elle-même ses mises à jour, puisqu'elle n'a pas accès à Internet. Repassez de temps en temps sur la page des [versions](https://github.com/Exyneel27/alba-launcher/releases), ou laissez [Obtainium](https://github.com/ImranR98/Obtainium) suivre les nouvelles versions.

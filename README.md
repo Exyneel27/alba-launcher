@@ -8,7 +8,7 @@
 <img src="https://img.shields.io/badge/Android-12%E2%80%9317-5e3b6c?style=flat-square" alt="Android 12–17">
 <img src="https://img.shields.io/badge/100%25-Offline-5e3b6c?style=flat-square" alt="100% Offline">
 <img src="https://img.shields.io/badge/Zero-Ads-5e3b6c?style=flat-square" alt="Zero Ads">
-<img src="https://img.shields.io/badge/APK-~3.8%20MB-5e3b6c?style=flat-square" alt="APK about 3.8 MB">
+<img src="https://img.shields.io/badge/APK-~3.7%20MB-5e3b6c?style=flat-square" alt="APK about 3.7 MB">
 </p>
 
 <p align="center">
@@ -72,17 +72,17 @@ Frosted glass is used sparingly so your wallpaper can breathe, and every transit
 
 ## Download
 
-[**Alba 1.2.2** (APK, Android 12 to 17, 3.8 MB)](https://github.com/Exyneel27/alba-launcher/releases/tag/v1.2.2)
+[**Alba 1.3.0** (APK, Android 12 to 17, 3.7 MB)](https://github.com/Exyneel27/alba-launcher/releases/tag/v1.3.0)
 
 | | SHA-256 |
 |---|---|
-| `alba-launcher-1.2.2.apk` | `58f7139fb7cc59d0f37dc83947d0802b5b0a2489782ee22596d2aa7b78fdcb03` |
+| `alba-launcher-1.3.0.apk` | `5904722453d3de1cfb0aa05c01ac4e69aff23b3d3592e68123470eeca9f4f81d` |
 | Signing certificate | `231d8ac99eb3aec0142dcd91ceb78961838c223e3b8d42a7b788b185903187c8` |
 
 ```sh
-sha256sum alba-launcher-1.2.2.apk
-apksigner verify --print-certs alba-launcher-1.2.2.apk
-aapt2 dump permissions alba-launcher-1.2.2.apk
+sha256sum alba-launcher-1.3.0.apk
+apksigner verify --print-certs alba-launcher-1.3.0.apk
+aapt2 dump permissions alba-launcher-1.3.0.apk
 ```
 
 Alba doesn't check for updates itself, since it has no Internet access. Check the [Releases](https://github.com/Exyneel27/alba-launcher/releases) page from time to time, or let [Obtainium](https://github.com/ImranR98/Obtainium) track new versions.
