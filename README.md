@@ -76,7 +76,7 @@ Frosted glass is used sparingly so your wallpaper can breathe, and every transit
 
 | | SHA-256 |
 |---|---|
-| `alba-launcher-1.3.0.apk` | `5904722453d3de1cfb0aa05c01ac4e69aff23b3d3592e68123470eeca9f4f81d` |
+| `alba-launcher-1.3.0.apk` | `212771e6b4a85c6928010a355f6eab2a1133b1bef33e0170fca25478140b3d8f` |
 | Signing certificate | `231d8ac99eb3aec0142dcd91ceb78961838c223e3b8d42a7b788b185903187c8` |
 
 ```sh
