@@ -39,9 +39,7 @@
         </div>
       </div>
       <div class="phone glass">
-        <!-- PLACEHOLDER : capture vitrine « dune noire », 1080×2424 (WebP).
-             Remplacer le div par <img src="assets/screens/fr/vitrine.webp" alt="…" width="1080" height="2424"> -->
-        <div class="slot" role="img" aria-label="Capture d'écran de la version 2.0, à venir">Capture vitrine<br>à venir</div>
+        <img src="assets/screens/v2/vitrine.webp" alt="Accueil d'Alba 2.0 sur une dune noire : horloge, 8 applis en verre fumé, pilule Quotidien / Focus" width="720" height="1616" fetchpriority="high">
       </div>
     </div>
 
@@ -114,16 +112,13 @@
 
     <section class="wrap" aria-labelledby="vitrine">
       <h2 id="vitrine">À voir en mouvement.</h2>
-      <!-- PLACEHOLDER : captures et vidéo 120 Hz de la v2.0.0, après le dogfooding.
-           Chaque .slot devient <img> (WebP) ou <video preload="none" muted loop playsinline poster="…"> (MP4 ≤ 1,5 Mo),
-           hébergés dans assets/, mêmes dimensions 1080×2424. -->
-      <p class="lede">Les captures et la vidéo de la 2.0 arrivent avec la publication.</p>
+      <p class="lede">Captures réelles sur un Pixel 10, sans retouche. La vidéo à 60 images/s est un enregistrement d'écran : le 120 Hz se voit au doigt, pas sur un fichier.</p>
       <ul class="showcase">
-        <li><figure><div class="phone glass"><div class="slot" role="img" aria-label="Vidéo 120 Hz du dock, à venir">Vidéo 120 Hz<br>à venir</div></div>
+        <li><figure><div class="phone glass"><video muted loop playsinline autoplay preload="metadata" poster="assets/screens/v2/dock-poster.webp" width="540" height="1212" aria-label="Glisser une icône du dock pour la réordonner"><source src="assets/demo-dock-v2.mp4" type="video/mp4"></video></div>
           <figcaption><strong>Dock</strong>Glisser, écarter, poser.</figcaption></figure></li>
-        <li><figure><div class="phone glass"><div class="slot" role="img" aria-label="Capture de la réglette A–Z, à venir">Capture<br>à venir</div></div>
+        <li><figure><div class="phone glass"><img src="assets/screens/v2/reglette.webp" alt="Tiroir : la réglette A–Z ondule sous le pouce, les lettres E, F et G ressortent" width="720" height="1616" loading="lazy"></div>
           <figcaption><strong>Réglette A–Z</strong>L'onde suit le pouce.</figcaption></figure></li>
-        <li><figure><div class="phone glass"><div class="slot" role="img" aria-label="Capture du menu d'appui long, à venir">Capture<br>à venir</div></div>
+        <li><figure><div class="phone glass"><img src="assets/screens/v2/menu.webp" alt="Menu d'appui long : Désinstaller, Marquer distrayante, Infos sur l'appli, Placer dans le dock" width="720" height="1616" loading="lazy"></div>
           <figcaption><strong>Menu</strong>Un appui long, aucune attente.</figcaption></figure></li>
       </ul>
     </section>
@@ -214,6 +209,10 @@ apksigner verify --print-certs \
   </footer>
 
   <script>
+    // Mouvement réduit : la vidéo ne démarre que sur demande.
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      for (const v of document.querySelectorAll('video')) { v.removeAttribute('autoplay'); v.pause(); v.controls = true; }
+    }
     // Lumière rasante : bureau et souris seulement, jamais en mouvement réduit.
     // Le halo de page suit le curseur en douceur ; chaque carte de verre y allume son liseré.
     if (matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {

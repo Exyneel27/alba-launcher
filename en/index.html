@@ -39,9 +39,7 @@
         </div>
       </div>
       <div class="phone glass">
-        <!-- PLACEHOLDER: showcase screenshot, “black dune”, 1080×2424 (WebP).
-             Replace the div with <img src="../assets/screens/en/vitrine.webp" alt="…" width="1080" height="2424"> -->
-        <div class="slot" role="img" aria-label="Version 2.0 screenshot, coming soon">Showcase screenshot<br>coming soon</div>
+        <img src="../assets/screens/v2/vitrine.webp" alt="Alba 2.0 home screen over a black dune: clock, 8 smoked-glass apps, Daily / Focus pill" width="720" height="1616" fetchpriority="high">
       </div>
     </div>
 
@@ -114,16 +112,13 @@
 
     <section class="wrap" aria-labelledby="showcase">
       <h2 id="showcase">See it move.</h2>
-      <!-- PLACEHOLDER: v2.0.0 screenshots and 120 Hz video, after the weekend dogfooding.
-           Each .slot becomes <img> (WebP) or <video preload="none" muted loop playsinline poster="…"> (MP4 ≤ 1.5 MB),
-           hosted in assets/, same 1080×2424 dimensions. -->
-      <p class="lede">Screenshots and video for 2.0 arrive with the release.</p>
+      <p class="lede">Real captures on a Pixel 10, unedited. The 60 fps video is a screen recording: 120 Hz is felt under the finger, not seen in a file.</p>
       <ul class="showcase">
-        <li><figure><div class="phone glass"><div class="slot" role="img" aria-label="120 Hz dock video, coming soon">120 Hz video<br>coming soon</div></div>
+        <li><figure><div class="phone glass"><video muted loop playsinline autoplay preload="metadata" poster="../assets/screens/v2/dock-poster.webp" width="540" height="1212" aria-label="Dragging a dock icon to reorder it"><source src="../assets/demo-dock-v2.mp4" type="video/mp4"></video></div>
           <figcaption><strong>Dock</strong>Drag, part, drop.</figcaption></figure></li>
-        <li><figure><div class="phone glass"><div class="slot" role="img" aria-label="A–Z rail screenshot, coming soon">Screenshot<br>coming soon</div></div>
+        <li><figure><div class="phone glass"><img src="../assets/screens/v2/reglette.webp" alt="Drawer: the A–Z rail ripples under the thumb, letters E, F and G stand out" width="720" height="1616" loading="lazy"></div>
           <figcaption><strong>A–Z rail</strong>The wave follows your thumb.</figcaption></figure></li>
-        <li><figure><div class="phone glass"><div class="slot" role="img" aria-label="Long-press menu screenshot, coming soon">Screenshot<br>coming soon</div></div>
+        <li><figure><div class="phone glass"><img src="../assets/screens/v2/menu.webp" alt="Long-press menu: Uninstall, Mark as distracting, App info, Place in dock" width="720" height="1616" loading="lazy"></div>
           <figcaption><strong>Menu</strong>A long press, no waiting.</figcaption></figure></li>
       </ul>
     </section>
@@ -214,6 +209,10 @@ apksigner verify --print-certs \
   </footer>
 
   <script>
+    // Reduced motion: the video only plays on request.
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      for (const v of document.querySelectorAll('video')) { v.removeAttribute('autoplay'); v.pause(); v.controls = true; }
+    }
     // Raking light: desktop with a mouse only, never with reduced motion.
     // A page halo follows the cursor gently; each glass card lights its hairline under it.
     if (matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
