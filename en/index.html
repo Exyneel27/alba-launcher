@@ -23,6 +23,21 @@
   <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
   <link rel="alternate" hreflang="fr" href="../">
   <link rel="stylesheet" href="../assets/style.css?v=2.0.0-draft">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Alba Launcher",
+    "alternateName": "Alba Launcher 2.0 “Obsidian”",
+    "softwareVersion": "2.0.0",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Android 12+",
+    "inLanguage": "en",
+    "url": "https://exyneel27.github.io/alba-launcher/en/",
+    "description": "Alba Launcher 2.0 “Obsidian”: an Android home screen built for your thumb. No ads, no trackers, no Internet permission.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+  }
+  </script>
 </head>
 <body>
   <div class="torch" aria-hidden="true"></div>
@@ -30,6 +45,11 @@
 
   <header class="wrap top">
     <a class="brand" href="./"><img src="../assets/icon.svg" alt="" width="36" height="36">Alba</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#showcase">Videos</a>
+      <a href="#download">Download</a>
+      <a href="#transparency">Transparency</a>
+    </nav>
     <a class="lang" href="../" hreflang="fr" lang="fr">Français</a>
   </header>
 
@@ -53,8 +73,8 @@
       </div>
       <div class="device stage">
         <div class="phone glass swap">
-          <img class="s-daily" src="../assets/screens/v2/vitrine.webp" alt="Alba 2.0 home screen over a black dune: clock, 8 smoked-glass apps, Daily / Focus pill" width="720" height="1616">
-          <img class="s-focus" src="../assets/screens/v2/vitrine-focus.webp" alt="Alba 2.0 home screen in Focus mode: monochrome icons, one task at a time" width="720" height="1616">
+          <img class="s-daily" fetchpriority="high" decoding="async" src="../assets/screens/v2/vitrine.webp" alt="Alba 2.0 home screen over a black dune: clock, 8 smoked-glass apps, Daily / Focus pill" width="720" height="1616">
+          <img class="s-focus" decoding="async" src="../assets/screens/v2/vitrine-focus.webp" alt="Alba 2.0 home screen in Focus mode: monochrome icons, one task at a time" width="720" height="1616">
         </div>
         <div class="mode glass" role="radiogroup" aria-label="Space">
           <input type="radio" name="space" id="espace-quotidien" checked>
@@ -124,7 +144,7 @@
 
     <section class="wrap" aria-labelledby="showcase">
       <h2 id="showcase">See it move.</h2>
-      <p class="lede">Real captures on a Pixel 10, unedited. Hover a phone to play its video (on mobile, tap it). Recorded at 60 fps: 120 Hz is felt under the finger, not seen in a file.</p>
+      <p class="lede">Real captures on a Pixel 10, unedited. Recorded at 60 fps: 120 Hz is felt under the finger, not seen in a file.</p>
       <ul class="showcase">
         <li><figure><div class="phone glass playable"><video class="v-daily" muted loop playsinline preload="metadata" controls poster="../assets/screens/v2/swipe-poster.webp" data-still="2" width="540" height="1212" aria-label="Slide and release on a dock icon: slide up, release on a bubble"><source src="../assets/demo-swipe-v2.mp4" type="video/mp4"></video><video class="v-focus" muted loop playsinline preload="none" controls poster="../assets/screens/v2/swipe-focus-poster.webp" data-still="2" width="540" height="1212" aria-hidden="true" tabindex="-1"><source src="../assets/demo-swipe-focus-v2.mp4" type="video/mp4"></video></div>
           <figcaption><strong>Slide &amp; release</strong>Slide up, release on a bubble.</figcaption></figure></li>
@@ -132,7 +152,7 @@
           <figcaption><strong>Dock</strong>Drag, part, drop.</figcaption></figure></li>
         <li><figure><div class="phone glass playable"><video class="v-daily" muted loop playsinline preload="metadata" controls poster="../assets/screens/v2/reglette-poster.webp" data-still="2.5" width="540" height="1212" aria-label="Drawer: the A–Z rail wave under the thumb"><source src="../assets/demo-reglette-v2.mp4" type="video/mp4"></video><video class="v-focus" muted loop playsinline preload="none" controls poster="../assets/screens/v2/reglette-focus-poster.webp" data-still="3" width="540" height="1212" aria-hidden="true" tabindex="-1"><source src="../assets/demo-reglette-focus-v2.mp4" type="video/mp4"></video></div>
           <figcaption><strong>A–Z rail</strong>The wave follows your thumb.</figcaption></figure></li>
-        <li><figure><div class="phone glass playable"><video class="v-daily" muted loop playsinline preload="metadata" controls poster="../assets/screens/v2/menu-poster.webp" data-still="4" width="540" height="1212" aria-label="Long-press menu: placing an app in the dock"><source src="../assets/demo-menu-v2.mp4" type="video/mp4"></video><video class="v-focus" muted loop playsinline preload="none" controls poster="../assets/screens/v2/menu-focus-poster.webp" data-still="4.2" width="540" height="1212" aria-hidden="true" tabindex="-1"><source src="../assets/demo-menu-focus-v2.mp4" type="video/mp4"></video></div>
+        <li><figure><div class="phone glass playable"><video class="v-daily" muted loop playsinline preload="metadata" controls poster="../assets/screens/v2/menu-poster.webp" data-still="1.85" width="540" height="1212" aria-label="Long-press menu: placing an app in the dock"><source src="../assets/demo-menu-v2.mp4" type="video/mp4"></video><video class="v-focus" muted loop playsinline preload="none" controls poster="../assets/screens/v2/menu-focus-poster.webp" data-still="1.45" width="540" height="1212" aria-hidden="true" tabindex="-1"><source src="../assets/demo-menu-focus-v2.mp4" type="video/mp4"></video></div>
           <figcaption><strong>Menu</strong>A long press, then “Place in dock”.</figcaption></figure></li>
       </ul>
     </section>
@@ -230,6 +250,7 @@ apksigner verify --print-certs \
     {
       const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
       const hover = matchMedia('(hover: hover) and (pointer: fine)').matches;
+      const LANG = document.documentElement.lang;
       const focusOn = () => document.getElementById('espace-focus').checked;
       const boxes = [...document.querySelectorAll('.playable')];
       const shown = b => b.querySelector(focusOn() ? '.v-focus' : '.v-daily');
@@ -240,7 +261,21 @@ apksigner verify --print-certs \
       if (!still) {
         for (const b of boxes) {
           b.querySelectorAll('video').forEach(v => { v.controls = false; });
-          if (hover) { b.addEventListener('pointerenter', () => play(b)); b.addEventListener('pointerleave', () => stop(b)); }
+          if (hover) {
+            b.addEventListener('pointerenter', () => play(b)); b.addEventListener('pointerleave', () => stop(b));
+            // Keyboard: the phone becomes a focusable button; Enter / Space plays or stops, keyboard focus plays like hover.
+            const t = (b.querySelector('.v-daily').getAttribute('aria-label') || '').trim();
+            b.tabIndex = 0; b.setAttribute('role', 'button'); b.setAttribute('aria-pressed', 'false');
+            b.setAttribute('aria-label', (LANG === 'fr' ? 'Lire la vidéo : ' : 'Play video: ') + t);
+            new MutationObserver(() => b.setAttribute('aria-pressed', b.classList.contains('playing'))).observe(b, { attributes: true, attributeFilter: ['class'] });
+            b.addEventListener('focusin', () => { if (b.matches(':focus-visible') && !b.classList.contains('playing')) play(b); });
+            b.addEventListener('focusout', () => stop(b));
+            b.addEventListener('keydown', e => {
+              if (e.target !== b || (e.key !== 'Enter' && e.key !== ' ')) return;
+              e.preventDefault();
+              b.classList.contains('playing') ? stop(b) : play(b);
+            });
+          }
           else b.addEventListener('click', () => (b.classList.contains('playing') ? stop(b) : play(b)));
         }
         // Switching Daily / Focus mid-playback: the visible version resumes at the same second, the other stops.
@@ -293,10 +328,11 @@ apksigner verify --print-certs \
     if (matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
       const torch = document.querySelector('.torch');
       const glass = [...document.querySelectorAll('.glass')];
+      const inFocus = () => document.getElementById('espace-focus').checked;
       let tx = 0, ty = 0, x = 0, y = 0, run = false;
       const frame = () => {
         x += (tx - x) * 0.14; y += (ty - y) * 0.14;
-        torch.style.setProperty('--mx', x + 'px'); torch.style.setProperty('--my', y + 'px');
+        if (inFocus()) { torch.style.setProperty('--mx', x + 'px'); torch.style.setProperty('--my', y + 'px'); } // the halo only exists in Focus: in Daily, only the card rims follow
         for (const g of glass) {
           const r = g.getBoundingClientRect();
           if (r.bottom < -300 || r.top > innerHeight + 300) continue;
@@ -310,7 +346,34 @@ apksigner verify --print-certs \
         if (!torch.classList.contains('on')) { x = tx; y = ty; torch.classList.add('on'); }
         if (!run) { run = true; requestAnimationFrame(frame); }
       }, { passive: true });
+      // Scrolling without moving the mouse: card rims must follow. One frame, then rest.
+      addEventListener('scroll', () => {
+        if (!run && torch.classList.contains('on')) { run = true; requestAnimationFrame(frame); }
+      }, { passive: true });
+      document.querySelectorAll('.mode input').forEach(r => r.addEventListener('change', () => { if (!run && torch.classList.contains('on')) { run = true; requestAnimationFrame(frame); } }));
       document.documentElement.addEventListener('mouseleave', () => torch.classList.remove('on'));
+    }
+    // Copy by click or keyboard (Tab, then Enter or Space): fingerprints and commands. The feedback (data-copied) lasts 1.5 s.
+    {
+      for (const el of document.querySelectorAll('.hash:not(.todo), pre code')) {
+        let t;
+        const text = () => el.textContent.trim();
+        const label = copied => el.setAttribute('aria-label', (copied ? 'Copied: ' : 'Copy: ') + text());
+        el.tabIndex = 0; el.setAttribute('role', 'button'); label(false);
+        const copy = () => navigator.clipboard?.writeText(text()).then(() => {
+          el.dataset.copied = 'true'; label(true); clearTimeout(t);
+          t = setTimeout(() => { delete el.dataset.copied; label(false); }, 1500);
+        }, () => {});
+        el.addEventListener('click', () => {
+          const sel = getSelection().toString().trim();
+          if (sel && sel !== text()) return; // a partial selection is in progress: do not interfere
+          copy();
+        });
+        el.addEventListener('keydown', e => {
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          e.preventDefault(); copy();
+        });
+      }
     }
   </script>
 </body>

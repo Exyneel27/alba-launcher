@@ -29,9 +29,16 @@
 }
 
 * { box-sizing: border-box; }
-html { color-scheme: dark; -webkit-text-size-adjust: 100%; background: var(--obsidian); }
+html { color-scheme: dark; -webkit-text-size-adjust: 100%; background: var(--obsidian); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+/* Les liens de la navigation atterrissent sans coller au bord de la fenêtre. */
+section[id], div[id], h2[id] { scroll-margin-top: 2rem; }
+.hero h1, h2, .chapters h3, .says > p { text-wrap: balance; }
+.hero p, .lede { text-wrap: pretty; }
+.figures, .chapters .num, code, .hash { font-variant-numeric: tabular-nums; }
 body {
   position: relative;
+  isolation: isolate; /* le grain et le halo (z-index -1) passent au-dessus du fond du body au lieu de s'y cacher */
   margin: 0;
   color: var(--mist);
   font: 1.0625rem/1.6 var(--sans);
@@ -49,20 +56,22 @@ body::before {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  opacity: 0.05;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 /* Lumière rasante : un halo ambre très discret sous le curseur (activé par le script, bureau seulement). */
 .torch {
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: 55; /* au-dessus du voile Focus (50), sous le téléphone et les vidéos (60) */
   pointer-events: none;
   opacity: 0;
   background: radial-gradient(26rem circle at var(--mx, 50%) var(--my, 30%), rgba(233, 167, 126, 0.07), transparent 70%);
   transition: opacity 0.6s ease;
 }
-.torch.on { opacity: 1; }
+/* Le halo n'apparaît qu'en mode Focus, dans la pénombre ; en Quotidien il reste éteint. */
+body:has(#espace-focus:checked) .torch.on { opacity: 1; }
 /* Mode Focus : la page se tamise. Une couche d'opacité, pas de filtre sur le document. */
 .hush {
   position: fixed;
@@ -88,7 +97,11 @@ a:hover { text-decoration-thickness: 2px; }
 .top { display: flex; justify-content: space-between; align-items: center; padding-block: 1.5rem; }
 .brand { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; font-family: var(--serif); font-size: 1.375rem; }
 .brand img { width: 2.25rem; height: 2.25rem; }
-.lang { font-size: 0.9375rem; color: var(--mist-soft); display: inline-block; padding: 0.625rem 0.25rem; }
+.lang { font-size: 0.9375rem; color: var(--mist-soft); display: inline-block; padding: 0.625rem 0.25rem; transition: color 0.25s ease; }
+.lang:hover { color: var(--mist); }
+.nav { display: flex; flex-wrap: wrap; gap: 0 1.75rem; margin-left: auto; margin-right: 1.75rem; }
+.nav a { font-size: 0.9375rem; color: var(--mist-soft); text-decoration: none; padding: 0.625rem 0.25rem; transition: color 0.25s ease; }
+.nav a:hover { color: var(--mist); text-decoration: none; }
 
 /* Ouverture */
 .hero {
@@ -124,10 +137,10 @@ a:hover { text-decoration-thickness: 2px; }
   text-decoration: none;
   font-weight: 600;
   line-height: 1.3;
-  transition: transform 0.18s var(--spring);
+  transition: transform 0.18s var(--spring), box-shadow 0.3s ease;
 }
 .download small { font-weight: 400; opacity: 0.7; }
-.download:hover { text-decoration: none; transform: translateY(-1px); }
+.download:hover { text-decoration: none; transform: translateY(-1px); box-shadow: 0 12px 30px -10px rgba(233, 167, 126, 0.35); }
 .download:active { transform: scale(0.97); }
 .badge {
   display: inline-flex;
@@ -139,9 +152,9 @@ a:hover { text-decoration-thickness: 2px; }
   background: var(--smoke);
   text-decoration: none;
   font-size: 0.9375rem;
-  transition: transform 0.18s var(--spring);
+  transition: transform 0.18s var(--spring), border-color 0.25s ease, background-color 0.25s ease;
 }
-.badge:hover { text-decoration: none; transform: translateY(-1px); }
+.badge:hover { text-decoration: none; transform: translateY(-1px); border-color: var(--sheen); background-color: rgba(34, 37, 48, 0.62); }
 .badge:active { transform: scale(0.97); }
 
 /* Verre fumé : fond translucide, reflet fin en haut, liseré qui s'allume sous la lumière. */
@@ -178,6 +191,8 @@ a:hover { text-decoration-thickness: 2px; }
 .phone img, .phone video, .slot {
   display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 2rem; background: var(--obsidian);
 }
+/* Micro-biseau : un filet clair ceint l'écran, comme l'arête d'une vitre. */
+.phone img, .phone video { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08); }
 /* PLACEHOLDER : cadre d'attente. Remplacer le div.slot par <img> ou <video> aux mêmes dimensions. */
 .slot {
   display: grid; place-items: center; text-align: center; padding: 1rem;
@@ -191,11 +206,16 @@ a:hover { text-decoration-thickness: 2px; }
   grid-template-columns: 1fr 1fr;
   padding: 0.3rem;
   border-radius: 999px;
+  clip-path: inset(-1px round 999px); /* retient le rebond sans rogner le liseré de 1 px du verre */
 }
 .mode input { position: absolute; opacity: 0; pointer-events: none; }
 .mode label {
   position: relative;
   z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
   min-width: 8.5rem;
   padding: 0.75rem 1.5rem;
   border-radius: 999px;
@@ -215,7 +235,7 @@ a:hover { text-decoration-thickness: 2px; }
   width: calc(50% - 0.3rem);
   border-radius: 999px;
   background: var(--mist);
-  transition: transform 0.45s var(--spring);
+  transition: transform 0.45s cubic-bezier(0.22, 1.06, 0.36, 1); /* rebond plus court : la pilule reste dans ses marges */
 }
 body:has(#espace-focus:checked) .mode .thumb { transform: translateX(100%); }
 
@@ -237,18 +257,18 @@ h3 { font-size: 1.125rem; margin: 0 0 0.5rem; }
 
 /* Chapitres I à IV */
 .chapters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin: 0; padding: 0; list-style: none; }
-.chapters li { padding: 2rem; border-radius: 1.75rem; }
+.chapters > li { padding: 2rem; border-radius: 1.75rem; }
 .chapters .num { font-family: var(--serif); font-size: 0.9375rem; letter-spacing: 0.14em; margin: 0 0 0.75rem; }
 .chapters h3 { font-family: var(--serif); font-weight: 400; font-size: 1.75rem; line-height: 1.15; margin: 0 0 0.25rem; }
 .chapters .tag { margin: 0 0 1.25rem; font-family: var(--serif); font-style: italic; color: var(--mist-soft); }
 .chapters ul { margin: 0; padding-left: 1.125rem; color: var(--mist-soft); }
-.chapters li li { padding: 0; margin-bottom: 0.4rem; }
+.chapters ul li { margin-bottom: 0.4rem; }
 .chapters ul li::marker { color: var(--dawn); }
 
 /* Vitrine : vidéo 120 Hz et captures, en réserve */
 /* Quatre téléphones : une rangée sur grand écran, rangée à défilement sur petit écran. */
 .showcase { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; align-items: start; margin: 0; padding: 0; list-style: none; }
-.showcase figure { margin: 0; }
+.showcase figure { margin: 0; position: relative; z-index: 60; } /* légende et téléphone restent au-dessus du voile Focus */
 /* z-index 60 : les écrans de démonstration restent au-dessus du voile Focus, comme le téléphone du Hero. */
 .showcase .phone { width: 100%; max-width: 15rem; margin-inline: auto; z-index: 60; }
 .showcase figcaption { margin-top: 0.875rem; font-size: 0.9375rem; color: var(--mist-soft); text-align: center; }
@@ -267,7 +287,23 @@ dl { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25r
 dt { font-size: 0.9375rem; color: var(--mist-soft); margin-bottom: 0.25rem; }
 dd { margin: 0; }
 code, .hash { font-family: var(--mono); font-size: 0.875rem; }
-.hash { display: block; word-break: break-all; line-height: 1.5; user-select: all; }
+.hash { display: block; position: relative; word-break: break-all; line-height: 1.5; user-select: all; transition: color 0.3s ease; }
+/* Copie en un clic : curseur main, puis un « Copié » discret pendant 1,5 s. Rien ne bouge dans la page. */
+.hash:not(.todo), pre code { cursor: pointer; }
+.hash:focus-visible, pre code:focus-visible { border-radius: 4px; }
+pre code { user-select: all; transition: color 0.3s ease; }
+.hash[data-copied="true"], pre code[data-copied="true"] { color: var(--gold); }
+.hash[data-copied="true"]::after, pre:has(code[data-copied="true"])::after {
+  content: "Copié";
+  position: absolute;
+  font: 0.75rem/1 var(--sans);
+  letter-spacing: 0.06em;
+  color: var(--gold);
+  pointer-events: none;
+}
+.hash[data-copied="true"]::after { right: 0; top: calc(100% + 0.125rem); }
+pre:has(code[data-copied="true"])::after { right: 0.875rem; top: 0.625rem; }
+:lang(en) .hash[data-copied="true"]::after, :lang(en) pre:has(code[data-copied="true"])::after { content: "Copied"; }
 .todo { color: var(--gold); font-style: italic; font-family: var(--serif); font-size: 1rem; }
 pre {
   white-space: pre-wrap; /* jamais de barre horizontale */
@@ -278,6 +314,9 @@ pre {
   overflow-x: auto;
   font-size: 0.875rem;
   line-height: 1.55;
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 /* Transparence */
@@ -308,7 +347,7 @@ footer .wink { font-family: var(--serif); font-style: italic; font-size: 1.0625r
   .hero { grid-template-columns: 1fr; gap: 3rem; padding-block: 1.5rem 3rem; }
   .phone { justify-self: center; }
   section { padding-block: 3.5rem; }
-  .card, .chapters li { padding: 1.5rem; }
+  .card, .chapters > li { padding: 1.5rem; }
   .mode label { min-width: 7rem; padding-inline: 1rem; }
 }
 
@@ -331,7 +370,12 @@ body:has(#espace-focus:checked) .playable .v-focus { opacity: 1; pointer-events:
 body:has(#espace-focus:checked) .playable .v-daily { pointer-events: none; }
 
 /* Vidéos : lecture au survol. Un petit repère disparaît pendant la lecture. */
-.playable { cursor: pointer; }
+.playable { cursor: pointer; transition: border-color 0.5s ease, box-shadow 0.5s ease; }
+.playable:focus-visible { border-radius: 2.6rem; }
+.playable.playing {
+  border-color: rgba(233, 167, 126, 0.34);
+  box-shadow: 0 2.5rem 5rem -2rem rgba(0, 0, 0, 0.85), 0 0 3rem -1.25rem rgba(233, 167, 126, 0.3), inset 0 1px 0 var(--sheen);
+}
 .playable::after {
   content: "";
   position: absolute;
@@ -350,7 +394,7 @@ body:has(#espace-focus:checked) .playable .v-daily { pointer-events: none; }
 }
 .playable.playing::after { opacity: 0; transform: scale(0.8); }
 @media (prefers-reduced-motion: reduce) {
-  .phone.swap > img, .playable > video, .playable::after { transition: none; }
+  .phone.swap > img, .playable, .playable > video, .playable::after, .hash, pre code, .nav a, .lang { transition: none; }
   .playable::after { display: none; }
 }
 
@@ -371,6 +415,10 @@ body:has(#espace-focus:checked) .playable .v-daily { pointer-events: none; }
   .device { --pw: min(19rem, 72vw, calc(56svh * 0.4455)); width: 100%; }
   .mode label { min-width: 6.5rem; }
 }
+@media (max-width: 40rem) {
+  .top { flex-wrap: wrap; padding-bottom: 0.75rem; }
+  .nav { order: 3; flex-basis: 100%; margin: 0.25rem 0 0 -0.25rem; gap: 0 1.25rem; }
+}
 
 /* Repère tactile : ▶ à l'arrêt, ⏸ discret pendant la lecture (écrans sans survol). */
 @media (hover: none) {
@@ -383,10 +431,10 @@ body:has(#espace-focus:checked) .playable .v-daily { pointer-events: none; }
 
 /* Verre fumé tangible : une brume minérale derrière les grandes cartes donne au flou quelque chose à réfracter,
    et la surface gagne un dégradé, un reflet de bord plus net et une ombre portée. */
-section[aria-labelledby="chapitres"], #telecharger { position: relative; isolation: isolate; }
+section[aria-labelledby="chapitres"], #telecharger, section[aria-labelledby="chapters"], #download { position: relative; isolation: isolate; }
 /* La brume prend toute la largeur de la fenêtre et s'efface sur tous ses bords (masque), sans arête droite.
    Le halo doré se tient en haut à gauche, autour du titre et du coin de la première carte, et se dissipe en diagonale. */
-section[aria-labelledby="chapitres"]::before, #telecharger::before {
+section[aria-labelledby="chapitres"]::before, #telecharger::before, section[aria-labelledby="chapters"]::before, #download::before {
   content: "";
   position: absolute;
   top: -9rem;
@@ -402,7 +450,7 @@ section[aria-labelledby="chapitres"]::before, #telecharger::before {
   -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 10%, #000 72%, transparent 100%);
   mask-image: linear-gradient(180deg, transparent 0, #000 10%, #000 72%, transparent 100%);
 }
-.chapters .glass, #telecharger .card.glass {
+.chapters .glass, #telecharger .card.glass, #download .card.glass {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.025) 38%, rgba(8, 9, 13, 0.5));
   backdrop-filter: blur(22px) saturate(1.35);
   -webkit-backdrop-filter: blur(22px) saturate(1.35);
