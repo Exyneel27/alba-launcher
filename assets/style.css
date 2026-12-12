@@ -384,7 +384,7 @@ body:has(#espace-focus:checked) .playable .v-daily { pointer-events: none; }
    et la surface gagne un dégradé, un reflet de bord plus net et une ombre portée. */
 section[aria-labelledby="chapitres"], #telecharger { position: relative; isolation: isolate; }
 /* La brume prend toute la largeur de la fenêtre et s'efface sur tous ses bords (masque), sans arête droite.
-   La lumière vient du haut gauche : le halo doré y est le plus dense et se dissipe en diagonale. */
+   Le halo doré se tient en haut à gauche, autour du titre et du coin de la première carte, et se dissipe en diagonale. */
 section[aria-labelledby="chapitres"]::before, #telecharger::before {
   content: "";
   position: absolute;
@@ -396,10 +396,10 @@ section[aria-labelledby="chapitres"]::before, #telecharger::before {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 46rem 32rem at 4% 8%, rgba(233, 167, 126, 0.27), rgba(233, 167, 126, 0.10) 45%, transparent 100%),
+    radial-gradient(ellipse 40rem 26rem at 24% 21.5rem, rgba(233, 167, 126, 0.26), rgba(233, 167, 126, 0.10) 45%, transparent 100%),
     radial-gradient(ellipse 30rem 22rem at 92% 80%, rgba(120, 140, 190, 0.13), transparent 100%);
-  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 22%, #000 72%, transparent 100%);
-  mask-image: linear-gradient(180deg, transparent 0, #000 22%, #000 72%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 10%, #000 72%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 10%, #000 72%, transparent 100%);
 }
 .chapters .glass, #telecharger .card.glass {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.025) 38%, rgba(8, 9, 13, 0.5));
