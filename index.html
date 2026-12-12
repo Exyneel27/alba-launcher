@@ -7,6 +7,19 @@
   <meta name="description" content="Alba Launcher 2.0 « Obsidienne » : écran d'accueil Android pensé pour le pouce. Sans publicité, sans pisteur, sans permission Internet.">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#07080c">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Alba Launcher">
+  <meta property="og:title" content="Alba Launcher 2.0 « Obsidienne »">
+  <meta property="og:description" content="Un écran d'accueil Android calme, à portée de pouce. Sans publicité, sans pisteur, sans permission Internet.">
+  <meta property="og:url" content="https://exyneel27.github.io/alba-launcher/">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_US">
+  <!-- PLACEHOLDER : og.jpg est généré avec le mockup temporaire. À régénérer avec la vraie capture vitrine.webp à la sortie de la 2.0. -->
+  <meta property="og:image" content="https://exyneel27.github.io/alba-launcher/assets/screens/v2/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Accueil d'Alba 2.0 sur une dune noire, avec le titre « Le silence a une matière. »">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="alternate" hreflang="en" href="en/">
   <link rel="stylesheet" href="assets/style.css?v=2.0.0-draft">
@@ -38,28 +51,25 @@
           <a class="badge" href="https://github.com/ImranR98/Obtainium">Suivre avec Obtainium</a>
         </div>
       </div>
-      <div class="phone glass swap">
-        <img class="s-daily" src="assets/screens/v2/vitrine.webp" alt="Accueil d'Alba 2.0 sur une dune noire : horloge, 8 applis en verre fumé, pilule Quotidien / Focus" width="720" height="1616">
-        <img class="s-focus" src="assets/screens/v2/vitrine-focus.webp" alt="Accueil d'Alba 2.0 en mode Focus : icônes monochromes, une seule tâche à la fois" width="720" height="1616">
+      <div class="device stage">
+        <div class="phone glass swap">
+          <img class="s-daily" src="assets/screens/v2/vitrine.webp" alt="Accueil d'Alba 2.0 sur une dune noire : horloge, 8 applis en verre fumé, pilule Quotidien / Focus" width="720" height="1616">
+          <img class="s-focus" src="assets/screens/v2/vitrine-focus.webp" alt="Accueil d'Alba 2.0 en mode Focus : icônes monochromes, une seule tâche à la fois" width="720" height="1616">
+        </div>
+        <div class="mode glass" role="radiogroup" aria-label="Espace">
+          <input type="radio" name="espace" id="espace-quotidien" checked>
+          <label for="espace-quotidien">Quotidien</label>
+          <input type="radio" name="espace" id="espace-focus">
+          <label for="espace-focus">Focus</label>
+          <span class="thumb" aria-hidden="true"></span>
+        </div>
+        <div class="says" aria-live="polite">
+          <p class="when-daily">Le jour, tout est à portée.</p>
+          <p class="when-focus">Une seule tâche. Le reste attend.</p>
+        </div>
+        <div class="reveal"><div><p>Le bruit s'efface. L'essentiel demeure.</p></div></div>
       </div>
     </div>
-
-    <!-- Démonstrateur : réplique du sélecteur Quotidien | Focus. Sans JavaScript (radios + :has). -->
-    <section class="wrap demo stage" aria-labelledby="demo-titre">
-      <h2 id="demo-titre">Deux espaces, un seul geste.</h2>
-      <div class="mode glass" role="radiogroup" aria-label="Espace">
-        <input type="radio" name="espace" id="espace-quotidien" checked>
-        <label for="espace-quotidien">Quotidien</label>
-        <input type="radio" name="espace" id="espace-focus">
-        <label for="espace-focus">Focus</label>
-        <span class="thumb" aria-hidden="true"></span>
-      </div>
-      <div class="says" aria-live="polite">
-        <p class="when-daily">Le jour, tout est à portée.</p>
-        <p class="when-focus">Une seule tâche. Le reste attend.</p>
-      </div>
-      <div class="reveal"><div><p>Le bruit s'efface. L'essentiel demeure.</p></div></div>
-    </section>
 
     <section class="wrap" aria-labelledby="chapitres">
       <h2 id="chapitres">Obsidienne, en quatre temps.</h2>
@@ -71,7 +81,7 @@
           <p class="tag">Le verre garde la lumière.</p>
           <ul>
             <li>Des icônes rondes en verre fumé, pour toutes les applis.</li>
-            <li>Des couleurs étalonnées en OKLCH, d'un ton harmonisé.</li>
+            <li>Des couleurs étalonnées en OKLCH, d'une teinte équilibrée.</li>
             <li>L'Agenda affiche le jour du mois.</li>
             <li>Un repli harmonisé quand une appli n'a pas d'icône monochrome.</li>
           </ul>
@@ -115,11 +125,11 @@
       <h2 id="vitrine">À voir en mouvement.</h2>
       <p class="lede">Captures réelles sur un Pixel 10, sans retouche. Survolez un téléphone pour lancer sa vidéo (sur mobile, touchez-le). Enregistrées à 60 images/s : le 120 Hz se ressent au doigt, il ne se voit pas dans un fichier.</p>
       <ul class="showcase">
-        <li><figure><div class="phone glass playable"><video class="v-daily" muted loop playsinline preload="metadata" controls poster="assets/screens/v2/dock-poster.webp" width="540" height="1212" aria-label="Réorganiser le dock par glisser-déplacer"><source src="assets/demo-dock-v2.mp4" type="video/mp4"></video><video class="v-focus" muted loop playsinline preload="metadata" controls poster="assets/screens/v2/dock-focus-poster.webp" width="540" height="1212" aria-hidden="true" tabindex="-1"><source src="assets/demo-dock-focus-v2.mp4" type="video/mp4"></video></div>
+        <li><figure><div class="phone glass playable"><video class="v-daily" muted loop playsinline preload="metadata" controls poster="assets/screens/v2/dock-poster.webp" width="540" height="1212" aria-label="Réorganiser le dock par glisser-déplacer"><source src="assets/demo-dock-v2.mp4" type="video/mp4"></video><video class="v-focus" muted loop playsinline preload="none" controls poster="assets/screens/v2/dock-focus-poster.webp" width="540" height="1212" aria-hidden="true" tabindex="-1"><source src="assets/demo-dock-focus-v2.mp4" type="video/mp4"></video></div>
           <figcaption><strong>Dock</strong>Glisser, écarter, poser.</figcaption></figure></li>
-        <li><figure><div class="phone glass playable"><video class="v-daily" muted loop playsinline preload="metadata" controls poster="assets/screens/v2/reglette-poster.webp" width="540" height="1212" aria-label="Tiroir : l'onde de la réglette A–Z sous le pouce"><source src="assets/demo-reglette-v2.mp4" type="video/mp4"></video><video class="v-focus" muted loop playsinline preload="metadata" controls poster="assets/screens/v2/reglette-focus-poster.webp" width="540" height="1212" aria-hidden="true" tabindex="-1"><source src="assets/demo-reglette-focus-v2.mp4" type="video/mp4"></video></div>
+        <li><figure><div class="phone glass playable"><video class="v-daily" muted loop playsinline preload="metadata" controls poster="assets/screens/v2/reglette-poster.webp" width="540" height="1212" aria-label="Tiroir : l'onde de la réglette A–Z sous le pouce"><source src="assets/demo-reglette-v2.mp4" type="video/mp4"></video><video class="v-focus" muted loop playsinline preload="none" controls poster="assets/screens/v2/reglette-focus-poster.webp" width="540" height="1212" aria-hidden="true" tabindex="-1"><source src="assets/demo-reglette-focus-v2.mp4" type="video/mp4"></video></div>
           <figcaption><strong>Réglette A–Z</strong>L'onde suit le pouce.</figcaption></figure></li>
-        <li><figure><div class="phone glass playable"><video class="v-daily" muted loop playsinline preload="metadata" controls poster="assets/screens/v2/menu-poster.webp" width="540" height="1212" aria-label="Menu d'appui long : placer une appli dans le dock"><source src="assets/demo-menu-v2.mp4" type="video/mp4"></video><video class="v-focus" muted loop playsinline preload="metadata" controls poster="assets/screens/v2/menu-focus-poster.webp" width="540" height="1212" aria-hidden="true" tabindex="-1"><source src="assets/demo-menu-focus-v2.mp4" type="video/mp4"></video></div>
+        <li><figure><div class="phone glass playable"><video class="v-daily" muted loop playsinline preload="metadata" controls poster="assets/screens/v2/menu-poster.webp" width="540" height="1212" aria-label="Menu d'appui long : placer une appli dans le dock"><source src="assets/demo-menu-v2.mp4" type="video/mp4"></video><video class="v-focus" muted loop playsinline preload="none" controls poster="assets/screens/v2/menu-focus-poster.webp" width="540" height="1212" aria-hidden="true" tabindex="-1"><source src="assets/demo-menu-focus-v2.mp4" type="video/mp4"></video></div>
           <figcaption><strong>Menu</strong>Un appui long, puis « Placer dans le dock ».</figcaption></figure></li>
       </ul>
     </section>
@@ -129,6 +139,8 @@
       <p class="lede">Alba est gratuite, sans compte et sans publicité. Vérifiez le fichier avant de l'installer.</p>
       <div class="get">
       <div class="card glass">
+        <!-- PLACEHOLDER : pointe vers la dernière publication tant que la v2.0.0 n'existe pas.
+               À remplacer par .../releases/download/v2.0.0/alba-launcher-2.0.0.apk à la sortie. -->
         <a class="download" href="https://github.com/Exyneel27/alba-launcher/releases/latest">
           Télécharger Alba 2.0<small>alba-launcher-2.0.0.apk · GitHub Releases</small>
         </a>
@@ -172,8 +184,9 @@ apksigner verify --print-certs \
             <li><code>READ_CONTACTS</code><br>recherche de contacts, si vous l'activez</li>
             <li><code>POST_NOTIFICATIONS</code><br>fin du minuteur, rappel d'intention</li>
             <li><code>SCHEDULE_EXACT_ALARM</code><br>minuteur à l'heure exacte</li>
-            <li><code>REQUEST_DELETE_PACKAGES</code><br>désinstallation depuis le menu d'appui long, uniquement sur votre demande</li>
+            <li><code>REQUEST_DELETE_PACKAGES</code><br>désinstallation depuis le menu d'appui long, sur votre demande ; vous confirmez toujours dans la fenêtre d'Android</li>
           </ul>
+          <p>La commande ci-dessous affiche aussi <code>DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</code> : une permission interne à Alba, ajoutée automatiquement par AndroidX pour protéger ses récepteurs. Elle n'ouvre aucun accès.</p>
           <pre><code>aapt2 dump permissions \
   alba-launcher-2.0.0.apk</code></pre>
         </div>
@@ -210,21 +223,30 @@ apksigner verify --print-certs \
   </footer>
 
   <script>
-    // Vidéos : jamais toutes à la fois. Survol (souris) ou toucher lance les deux versions en phase ; celle de Focus s'affiche en mode Focus.
+    // Vidéos : jamais toutes à la fois, et une seule version à la fois (celle du mode actif). Survol (souris) ou toucher pour lancer.
     {
       const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
       const hover = matchMedia('(hover: hover) and (pointer: fine)').matches;
+      const focusOn = () => document.getElementById('espace-focus').checked;
       const boxes = [...document.querySelectorAll('.playable')];
-      const vids = b => [...b.querySelectorAll('video')];
-      const stop = b => { vids(b).forEach(v => { v.pause(); v.currentTime = 0; }); b.classList.remove('playing'); };
-      const play = b => { boxes.forEach(o => o !== b && stop(o)); b.classList.add('playing'); vids(b).forEach(v => v.play().catch(() => {})); };
-      for (const b of boxes) {
-        if (still) continue;
-        vids(b).forEach(v => { v.controls = false; });
-        const [d, o] = vids(b); // la version Focus suit la version Quotidien à 0,1 s près
-        d.addEventListener('timeupdate', () => { if (!d.paused && Math.abs(o.currentTime - d.currentTime) > 0.1) o.currentTime = d.currentTime; });
-        if (hover) { b.addEventListener('pointerenter', () => play(b)); b.addEventListener('pointerleave', () => stop(b)); }
-        else b.addEventListener('click', () => (b.classList.contains('playing') ? stop(b) : play(b)));
+      const shown = b => b.querySelector(focusOn() ? '.v-focus' : '.v-daily');
+      const hidden = b => b.querySelector(focusOn() ? '.v-daily' : '.v-focus');
+      const stop = b => { b.querySelectorAll('video').forEach(v => { v.pause(); v.currentTime = 0; }); b.classList.remove('playing'); };
+      const play = b => { boxes.forEach(o => o !== b && stop(o)); b.classList.add('playing'); shown(b).play().catch(() => {}); };
+      if (!still) {
+        for (const b of boxes) {
+          b.querySelectorAll('video').forEach(v => { v.controls = false; });
+          if (hover) { b.addEventListener('pointerenter', () => play(b)); b.addEventListener('pointerleave', () => stop(b)); }
+          else b.addEventListener('click', () => (b.classList.contains('playing') ? stop(b) : play(b)));
+        }
+        // Bascule Quotidien / Focus pendant une lecture : la version visible reprend à la même seconde, l'autre s'arrête.
+        document.querySelectorAll('.mode input').forEach(r => r.addEventListener('change', () => {
+          for (const b of boxes) {
+            if (!b.classList.contains('playing')) continue;
+            const on = shown(b), off = hidden(b);
+            off.pause(); on.currentTime = off.currentTime; off.currentTime = 0; on.play().catch(() => {});
+          }
+        }));
       }
     }
     // Lumière rasante : bureau et souris seulement, jamais en mouvement réduit.
