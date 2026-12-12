@@ -245,9 +245,11 @@ h3 { font-size: 1.125rem; margin: 0 0 0.5rem; }
 .chapters ul li::marker { color: var(--dawn); }
 
 /* Vitrine : vidéo 120 Hz et captures, en réserve */
-.showcase { display: grid; grid-template-columns: repeat(3, auto); justify-content: center; gap: 2rem; align-items: start; margin: 0; padding: 0; list-style: none; }
+/* Quatre téléphones : une rangée sur grand écran, rangée à défilement sur petit écran. */
+.showcase { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; align-items: start; margin: 0; padding: 0; list-style: none; }
 .showcase figure { margin: 0; }
-.showcase .phone { width: min(15rem, 26vw); }
+/* z-index 60 : les écrans de démonstration restent au-dessus du voile Focus, comme le téléphone du Hero. */
+.showcase .phone { width: 100%; max-width: 15rem; margin-inline: auto; z-index: 60; }
 .showcase figcaption { margin-top: 0.875rem; font-size: 0.9375rem; color: var(--mist-soft); text-align: center; }
 .showcase figcaption strong { display: block; color: var(--mist); font-weight: 600; }
 
@@ -376,4 +378,26 @@ body:has(#espace-focus:checked) .playable .v-daily { pointer-events: none; }
     transform: scale(0.8);
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ece8e1' d='M8 6h3v12H8zm5 0h3v12h-3z'/%3E%3C/svg%3E");
   }
+}
+
+/* Verre fumé tangible : une brume minérale derrière les grandes cartes donne au flou quelque chose à réfracter,
+   et la surface gagne un dégradé, un reflet de bord plus net et une ombre portée. */
+section[aria-labelledby="chapitres"], #telecharger { position: relative; isolation: isolate; overflow-x: clip; }
+section[aria-labelledby="chapitres"]::before, #telecharger::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(34rem 22rem at 14% 28%, rgba(233, 167, 126, 0.17), transparent 70%),
+    radial-gradient(30rem 22rem at 88% 72%, rgba(120, 140, 190, 0.14), transparent 70%),
+    radial-gradient(24rem 16rem at 60% 6%, rgba(217, 183, 121, 0.08), transparent 70%);
+}
+.chapters .glass, #telecharger .card.glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.025) 38%, rgba(8, 9, 13, 0.5));
+  backdrop-filter: blur(22px) saturate(1.35);
+  -webkit-backdrop-filter: blur(22px) saturate(1.35);
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 244, 224, 0.34), inset 0 -1px 0 rgba(0, 0, 0, 0.35), 0 28px 50px -28px rgba(0, 0, 0, 0.85);
 }

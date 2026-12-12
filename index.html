@@ -73,7 +73,7 @@
 
     <section class="wrap" aria-labelledby="chapitres">
       <h2 id="chapitres">Obsidienne, en quatre temps.</h2>
-      <p class="lede">Ce que la version 2.0 change, et rien d'autre.</p>
+      <p class="lede">Ce que la version 2.0 change, et les gestes qui restent.</p>
       <ol class="chapters">
         <li class="glass">
           <p class="num accent">I</p>
@@ -91,6 +91,7 @@
           <h3>Cinétique 120 Hz au pouce</h3>
           <p class="tag">Ça suit le doigt.</p>
           <ul>
+            <li>Glisser-Relâcher depuis le dock : glissez vers le haut, relâchez sur un raccourci de l'appli.</li>
             <li>Dock à réarranger par glisser-déplacer, avec ressorts et légère inclinaison.</li>
             <li>Réglette A–Z qui ondule sous le pouce (fenêtre de Hann).</li>
             <li>Menu d'appui long immédiat : infos, désinstallation.</li>
@@ -125,11 +126,16 @@
       <h2 id="vitrine">À voir en mouvement.</h2>
       <p class="lede">Captures réelles sur un Pixel 10, sans retouche. Survolez un téléphone pour lancer sa vidéo (sur mobile, touchez-le). Enregistrées à 60 images/s : le 120 Hz se ressent au doigt, il ne se voit pas dans un fichier.</p>
       <ul class="showcase">
-        <li><figure><div class="phone glass playable"><video class="v-daily" muted loop playsinline preload="metadata" controls poster="assets/screens/v2/dock-poster.webp" width="540" height="1212" aria-label="Réorganiser le dock par glisser-déplacer"><source src="assets/demo-dock-v2.mp4" type="video/mp4"></video><video class="v-focus" muted loop playsinline preload="none" controls poster="assets/screens/v2/dock-focus-poster.webp" width="540" height="1212" aria-hidden="true" tabindex="-1"><source src="assets/demo-dock-focus-v2.mp4" type="video/mp4"></video></div>
+        <li><figure><div class="phone glass">
+          <!-- PLACEHOLDER : vidéo du Glisser-Relâcher (swipe-up sur une icône du dock) en attente. Enregistrer swipe.mp4 et swipe-focus.mp4,
+           puis remplacer ce .slot par les deux <video> (mêmes dimensions 540×1212, classes v-daily / v-focus) et ajouter le poster. -->
+          <div class="slot" role="img" aria-label="Vidéo du Glisser-Relâcher, à venir">Vidéo<br>à venir</div></div>
+          <figcaption><strong>Glisser-Relâcher</strong>Glissez vers le haut, relâchez sur une bulle.</figcaption></figure></li>
+        <li><figure><div class="phone glass playable"><video class="v-daily" muted loop playsinline preload="metadata" controls poster="assets/screens/v2/dock-poster.webp" data-still="0" width="540" height="1212" aria-label="Réorganiser le dock par glisser-déplacer"><source src="assets/demo-dock-v2.mp4" type="video/mp4"></video><video class="v-focus" muted loop playsinline preload="none" controls poster="assets/screens/v2/dock-focus-poster.webp" data-still="0" width="540" height="1212" aria-hidden="true" tabindex="-1"><source src="assets/demo-dock-focus-v2.mp4" type="video/mp4"></video></div>
           <figcaption><strong>Dock</strong>Glisser, écarter, poser.</figcaption></figure></li>
-        <li><figure><div class="phone glass playable"><video class="v-daily" muted loop playsinline preload="metadata" controls poster="assets/screens/v2/reglette-poster.webp" width="540" height="1212" aria-label="Tiroir : l'onde de la réglette A–Z sous le pouce"><source src="assets/demo-reglette-v2.mp4" type="video/mp4"></video><video class="v-focus" muted loop playsinline preload="none" controls poster="assets/screens/v2/reglette-focus-poster.webp" width="540" height="1212" aria-hidden="true" tabindex="-1"><source src="assets/demo-reglette-focus-v2.mp4" type="video/mp4"></video></div>
+        <li><figure><div class="phone glass playable"><video class="v-daily" muted loop playsinline preload="metadata" controls poster="assets/screens/v2/reglette-poster.webp" data-still="2.5" width="540" height="1212" aria-label="Tiroir : l'onde de la réglette A–Z sous le pouce"><source src="assets/demo-reglette-v2.mp4" type="video/mp4"></video><video class="v-focus" muted loop playsinline preload="none" controls poster="assets/screens/v2/reglette-focus-poster.webp" data-still="3" width="540" height="1212" aria-hidden="true" tabindex="-1"><source src="assets/demo-reglette-focus-v2.mp4" type="video/mp4"></video></div>
           <figcaption><strong>Réglette A–Z</strong>L'onde suit le pouce.</figcaption></figure></li>
-        <li><figure><div class="phone glass playable"><video class="v-daily" muted loop playsinline preload="metadata" controls poster="assets/screens/v2/menu-poster.webp" width="540" height="1212" aria-label="Menu d'appui long : placer une appli dans le dock"><source src="assets/demo-menu-v2.mp4" type="video/mp4"></video><video class="v-focus" muted loop playsinline preload="none" controls poster="assets/screens/v2/menu-focus-poster.webp" width="540" height="1212" aria-hidden="true" tabindex="-1"><source src="assets/demo-menu-focus-v2.mp4" type="video/mp4"></video></div>
+        <li><figure><div class="phone glass playable"><video class="v-daily" muted loop playsinline preload="metadata" controls poster="assets/screens/v2/menu-poster.webp" data-still="4" width="540" height="1212" aria-label="Menu d'appui long : placer une appli dans le dock"><source src="assets/demo-menu-v2.mp4" type="video/mp4"></video><video class="v-focus" muted loop playsinline preload="none" controls poster="assets/screens/v2/menu-focus-poster.webp" data-still="4.2" width="540" height="1212" aria-hidden="true" tabindex="-1"><source src="assets/demo-menu-focus-v2.mp4" type="video/mp4"></video></div>
           <figcaption><strong>Menu</strong>Un appui long, puis « Placer dans le dock ».</figcaption></figure></li>
       </ul>
     </section>
@@ -231,8 +237,9 @@ apksigner verify --print-certs \
       const boxes = [...document.querySelectorAll('.playable')];
       const shown = b => b.querySelector(focusOn() ? '.v-focus' : '.v-daily');
       const hidden = b => b.querySelector(focusOn() ? '.v-daily' : '.v-focus');
-      const stop = b => { b.querySelectorAll('video').forEach(v => { v.pause(); v.currentTime = 0; }); b.classList.remove('playing'); };
-      const play = b => { boxes.forEach(o => o !== b && stop(o)); b.classList.add('playing'); shown(b).play().catch(() => {}); };
+      const rest = v => { v.currentTime = +v.dataset.still || 0; }; // au repos, la vidéo montre son image-clé (celle du poster)
+      const stop = b => { b.querySelectorAll('video').forEach(v => { v.pause(); rest(v); }); b.classList.remove('playing'); };
+      const play = b => { boxes.forEach(o => o !== b && stop(o)); b.classList.add('playing'); const v = shown(b); v.currentTime = 0; v.play().catch(() => {}); };
       if (!still) {
         for (const b of boxes) {
           b.querySelectorAll('video').forEach(v => { v.controls = false; });
@@ -244,7 +251,7 @@ apksigner verify --print-certs \
           for (const b of boxes) {
             if (!b.classList.contains('playing')) continue;
             const on = shown(b), off = hidden(b);
-            off.pause(); on.currentTime = off.currentTime; off.currentTime = 0; on.play().catch(() => {});
+            off.pause(); on.currentTime = off.currentTime; rest(off); on.play().catch(() => {});
           }
         }));
       }

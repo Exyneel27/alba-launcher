@@ -73,7 +73,7 @@
 
     <section class="wrap" aria-labelledby="chapters">
       <h2 id="chapters">Obsidian, in four movements.</h2>
-      <p class="lede">What version 2.0 changes, and nothing else.</p>
+      <p class="lede">What version 2.0 changes, and the gestures that stay.</p>
       <ol class="chapters">
         <li class="glass">
           <p class="num accent">I</p>
@@ -91,6 +91,7 @@
           <h3>Kinetic 120 Hz under your thumb</h3>
           <p class="tag">It follows your finger.</p>
           <ul>
+            <li>Slide &amp; release from the dock: slide up, release on one of the app's shortcuts.</li>
             <li>Drag-and-drop dock, with springs and a slight tilt.</li>
             <li>An A–Z rail that ripples under your thumb (Hann window).</li>
             <li>An instant long-press menu: app info, uninstall.</li>
@@ -125,11 +126,16 @@
       <h2 id="showcase">See it move.</h2>
       <p class="lede">Real captures on a Pixel 10, unedited. Hover a phone to play its video (on mobile, tap it). Recorded at 60 fps: 120 Hz is felt under the finger, not seen in a file.</p>
       <ul class="showcase">
-        <li><figure><div class="phone glass playable"><video class="v-daily" muted loop playsinline preload="metadata" controls poster="../assets/screens/v2/dock-poster.webp" width="540" height="1212" aria-label="Rearranging the dock by drag and drop"><source src="../assets/demo-dock-v2.mp4" type="video/mp4"></video><video class="v-focus" muted loop playsinline preload="none" controls poster="../assets/screens/v2/dock-focus-poster.webp" width="540" height="1212" aria-hidden="true" tabindex="-1"><source src="../assets/demo-dock-focus-v2.mp4" type="video/mp4"></video></div>
+        <li><figure><div class="phone glass">
+          <!-- PLACEHOLDER: Slide & release video (swipe-up on a dock icon) pending. Record swipe.mp4 and swipe-focus.mp4,
+           then replace this .slot with the two <video> elements (same 540×1212 size, classes v-daily / v-focus) and add the poster. -->
+          <div class="slot" role="img" aria-label="Slide and release video, coming soon">Video<br>coming soon</div></div>
+          <figcaption><strong>Slide &amp; release</strong>Slide up, release on a bubble.</figcaption></figure></li>
+        <li><figure><div class="phone glass playable"><video class="v-daily" muted loop playsinline preload="metadata" controls poster="../assets/screens/v2/dock-poster.webp" data-still="0" width="540" height="1212" aria-label="Rearranging the dock by drag and drop"><source src="../assets/demo-dock-v2.mp4" type="video/mp4"></video><video class="v-focus" muted loop playsinline preload="none" controls poster="../assets/screens/v2/dock-focus-poster.webp" data-still="0" width="540" height="1212" aria-hidden="true" tabindex="-1"><source src="../assets/demo-dock-focus-v2.mp4" type="video/mp4"></video></div>
           <figcaption><strong>Dock</strong>Drag, part, drop.</figcaption></figure></li>
-        <li><figure><div class="phone glass playable"><video class="v-daily" muted loop playsinline preload="metadata" controls poster="../assets/screens/v2/reglette-poster.webp" width="540" height="1212" aria-label="Drawer: the A–Z rail wave under the thumb"><source src="../assets/demo-reglette-v2.mp4" type="video/mp4"></video><video class="v-focus" muted loop playsinline preload="none" controls poster="../assets/screens/v2/reglette-focus-poster.webp" width="540" height="1212" aria-hidden="true" tabindex="-1"><source src="../assets/demo-reglette-focus-v2.mp4" type="video/mp4"></video></div>
+        <li><figure><div class="phone glass playable"><video class="v-daily" muted loop playsinline preload="metadata" controls poster="../assets/screens/v2/reglette-poster.webp" data-still="2.5" width="540" height="1212" aria-label="Drawer: the A–Z rail wave under the thumb"><source src="../assets/demo-reglette-v2.mp4" type="video/mp4"></video><video class="v-focus" muted loop playsinline preload="none" controls poster="../assets/screens/v2/reglette-focus-poster.webp" data-still="3" width="540" height="1212" aria-hidden="true" tabindex="-1"><source src="../assets/demo-reglette-focus-v2.mp4" type="video/mp4"></video></div>
           <figcaption><strong>A–Z rail</strong>The wave follows your thumb.</figcaption></figure></li>
-        <li><figure><div class="phone glass playable"><video class="v-daily" muted loop playsinline preload="metadata" controls poster="../assets/screens/v2/menu-poster.webp" width="540" height="1212" aria-label="Long-press menu: placing an app in the dock"><source src="../assets/demo-menu-v2.mp4" type="video/mp4"></video><video class="v-focus" muted loop playsinline preload="none" controls poster="../assets/screens/v2/menu-focus-poster.webp" width="540" height="1212" aria-hidden="true" tabindex="-1"><source src="../assets/demo-menu-focus-v2.mp4" type="video/mp4"></video></div>
+        <li><figure><div class="phone glass playable"><video class="v-daily" muted loop playsinline preload="metadata" controls poster="../assets/screens/v2/menu-poster.webp" data-still="4" width="540" height="1212" aria-label="Long-press menu: placing an app in the dock"><source src="../assets/demo-menu-v2.mp4" type="video/mp4"></video><video class="v-focus" muted loop playsinline preload="none" controls poster="../assets/screens/v2/menu-focus-poster.webp" data-still="4.2" width="540" height="1212" aria-hidden="true" tabindex="-1"><source src="../assets/demo-menu-focus-v2.mp4" type="video/mp4"></video></div>
           <figcaption><strong>Menu</strong>A long press, then “Place in dock”.</figcaption></figure></li>
       </ul>
     </section>
@@ -231,8 +237,9 @@ apksigner verify --print-certs \
       const boxes = [...document.querySelectorAll('.playable')];
       const shown = b => b.querySelector(focusOn() ? '.v-focus' : '.v-daily');
       const hidden = b => b.querySelector(focusOn() ? '.v-daily' : '.v-focus');
-      const stop = b => { b.querySelectorAll('video').forEach(v => { v.pause(); v.currentTime = 0; }); b.classList.remove('playing'); };
-      const play = b => { boxes.forEach(o => o !== b && stop(o)); b.classList.add('playing'); shown(b).play().catch(() => {}); };
+      const rest = v => { v.currentTime = +v.dataset.still || 0; }; // au repos, la vidéo montre son image-clé (celle du poster)
+      const stop = b => { b.querySelectorAll('video').forEach(v => { v.pause(); rest(v); }); b.classList.remove('playing'); };
+      const play = b => { boxes.forEach(o => o !== b && stop(o)); b.classList.add('playing'); const v = shown(b); v.currentTime = 0; v.play().catch(() => {}); };
       if (!still) {
         for (const b of boxes) {
           b.querySelectorAll('video').forEach(v => { v.controls = false; });
@@ -244,7 +251,7 @@ apksigner verify --print-certs \
           for (const b of boxes) {
             if (!b.classList.contains('playing')) continue;
             const on = shown(b), off = hidden(b);
-            off.pause(); on.currentTime = off.currentTime; off.currentTime = 0; on.play().catch(() => {});
+            off.pause(); on.currentTime = off.currentTime; rest(off); on.play().catch(() => {});
           }
         }));
       }
