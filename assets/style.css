@@ -322,8 +322,12 @@ footer .wink { font-family: var(--serif); font-style: italic; font-size: 1.0625r
 body:has(#espace-focus:checked) .phone.swap .s-focus { opacity: 1; }
 /* Le téléphone du hero reste au-dessus du voile : la page se tamise, pas l'appareil. */
 .hero .phone { position: relative; z-index: 60; }
-.showcase video { transition: filter 0.9s ease; }
-body:has(#espace-focus:checked) .showcase video { filter: grayscale(0.9) brightness(0.85) contrast(0.95); }
+/* Deux vidéos superposées par téléphone : Quotidien dessous, Focus dessus, fondu à la bascule. */
+.playable { display: grid; }
+.playable > video { grid-area: 1 / 1; transition: opacity 0.9s ease; }
+.playable .v-focus { opacity: 0; pointer-events: none; }
+body:has(#espace-focus:checked) .playable .v-focus { opacity: 1; pointer-events: auto; }
+body:has(#espace-focus:checked) .playable .v-daily { pointer-events: none; }
 
 /* Vidéos : lecture au survol. Un petit repère disparaît pendant la lecture. */
 .playable { cursor: pointer; }
@@ -345,6 +349,6 @@ body:has(#espace-focus:checked) .showcase video { filter: grayscale(0.9) brightn
 }
 .playable.playing::after { opacity: 0; transform: scale(0.8); }
 @media (prefers-reduced-motion: reduce) {
-  .phone.swap > img, .showcase video, .playable::after { transition: none; }
+  .phone.swap > img, .playable > video, .playable::after { transition: none; }
   .playable::after { display: none; }
 }

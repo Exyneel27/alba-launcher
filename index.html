@@ -115,11 +115,11 @@
       <h2 id="vitrine">À voir en mouvement.</h2>
       <p class="lede">Captures réelles sur un Pixel 10, sans retouche. Survolez un téléphone pour lancer sa vidéo (sur mobile, touchez-le). Enregistrées à 60 images/s : le 120 Hz se ressent au doigt, il ne se voit pas dans un fichier.</p>
       <ul class="showcase">
-        <li><figure><div class="phone glass playable"><video muted loop playsinline preload="metadata" controls poster="assets/screens/v2/dock-poster.webp" width="540" height="1212" aria-label="Réorganiser le dock par glisser-déplacer"><source src="assets/demo-dock-v2.mp4" type="video/mp4"></video></div>
+        <li><figure><div class="phone glass playable"><video class="v-daily" muted loop playsinline preload="metadata" controls poster="assets/screens/v2/dock-poster.webp" width="540" height="1212" aria-label="Réorganiser le dock par glisser-déplacer"><source src="assets/demo-dock-v2.mp4" type="video/mp4"></video><video class="v-focus" muted loop playsinline preload="metadata" controls poster="assets/screens/v2/dock-focus-poster.webp" width="540" height="1212" aria-hidden="true" tabindex="-1"><source src="assets/demo-dock-focus-v2.mp4" type="video/mp4"></video></div>
           <figcaption><strong>Dock</strong>Glisser, écarter, poser.</figcaption></figure></li>
-        <li><figure><div class="phone glass playable"><video muted loop playsinline preload="metadata" controls poster="assets/screens/v2/reglette-poster.webp" width="540" height="1212" aria-label="Tiroir : l'onde de la réglette A–Z sous le pouce"><source src="assets/demo-reglette-v2.mp4" type="video/mp4"></video></div>
+        <li><figure><div class="phone glass playable"><video class="v-daily" muted loop playsinline preload="metadata" controls poster="assets/screens/v2/reglette-poster.webp" width="540" height="1212" aria-label="Tiroir : l'onde de la réglette A–Z sous le pouce"><source src="assets/demo-reglette-v2.mp4" type="video/mp4"></video><video class="v-focus" muted loop playsinline preload="metadata" controls poster="assets/screens/v2/reglette-focus-poster.webp" width="540" height="1212" aria-hidden="true" tabindex="-1"><source src="assets/demo-reglette-focus-v2.mp4" type="video/mp4"></video></div>
           <figcaption><strong>Réglette A–Z</strong>L'onde suit le pouce.</figcaption></figure></li>
-        <li><figure><div class="phone glass playable"><video muted loop playsinline preload="metadata" controls poster="assets/screens/v2/menu-poster.webp" width="540" height="1212" aria-label="Menu d'appui long : placer une appli dans le dock"><source src="assets/demo-menu-v2.mp4" type="video/mp4"></video></div>
+        <li><figure><div class="phone glass playable"><video class="v-daily" muted loop playsinline preload="metadata" controls poster="assets/screens/v2/menu-poster.webp" width="540" height="1212" aria-label="Menu d'appui long : placer une appli dans le dock"><source src="assets/demo-menu-v2.mp4" type="video/mp4"></video><video class="v-focus" muted loop playsinline preload="metadata" controls poster="assets/screens/v2/menu-focus-poster.webp" width="540" height="1212" aria-hidden="true" tabindex="-1"><source src="assets/demo-menu-focus-v2.mp4" type="video/mp4"></video></div>
           <figcaption><strong>Menu</strong>Un appui long, puis « Placer dans le dock ».</figcaption></figure></li>
       </ul>
     </section>
@@ -210,19 +210,21 @@ apksigner verify --print-certs \
   </footer>
 
   <script>
-    // Vidéos : jamais toutes à la fois. Survol (souris) ou toucher pour lancer, retour à l'image fixe en quittant.
+    // Vidéos : jamais toutes à la fois. Survol (souris) ou toucher lance les deux versions en phase ; celle de Focus s'affiche en mode Focus.
     {
       const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
       const hover = matchMedia('(hover: hover) and (pointer: fine)').matches;
-      const vids = [...document.querySelectorAll('.playable video')];
-      const stop = v => { v.pause(); v.currentTime = 0; v.parentElement.classList.remove('playing'); };
-      const play = v => { vids.forEach(o => o !== v && stop(o)); v.play().then(() => v.parentElement.classList.add('playing')).catch(() => {}); };
-      for (const v of vids) {
-        if (still) continue; // mouvement réduit : commandes natives, aucun lancement automatique
-        v.controls = false;
-        const box = v.parentElement;
-        if (hover) { box.addEventListener('pointerenter', () => play(v)); box.addEventListener('pointerleave', () => stop(v)); }
-        else box.addEventListener('click', () => (v.paused ? play(v) : stop(v)));
+      const boxes = [...document.querySelectorAll('.playable')];
+      const vids = b => [...b.querySelectorAll('video')];
+      const stop = b => { vids(b).forEach(v => { v.pause(); v.currentTime = 0; }); b.classList.remove('playing'); };
+      const play = b => { boxes.forEach(o => o !== b && stop(o)); b.classList.add('playing'); vids(b).forEach(v => v.play().catch(() => {})); };
+      for (const b of boxes) {
+        if (still) continue;
+        vids(b).forEach(v => { v.controls = false; });
+        const [d, o] = vids(b); // la version Focus suit la version Quotidien à 0,1 s près
+        d.addEventListener('timeupdate', () => { if (!d.paused && Math.abs(o.currentTime - d.currentTime) > 0.1) o.currentTime = d.currentTime; });
+        if (hover) { b.addEventListener('pointerenter', () => play(b)); b.addEventListener('pointerleave', () => stop(b)); }
+        else b.addEventListener('click', () => (b.classList.contains('playing') ? stop(b) : play(b)));
       }
     }
     // Lumière rasante : bureau et souris seulement, jamais en mouvement réduit.
