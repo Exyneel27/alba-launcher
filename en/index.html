@@ -253,6 +253,41 @@ apksigner verify --print-certs \
         }));
       }
     }
+    // Sliding on the pill: the finger (or mouse) picks Daily or Focus depending on the side it is on.
+    // A plain tap on a label works as before; so do the keyboard arrows (native radio buttons).
+    {
+      const pill = document.querySelector('.mode');
+      const quotidien = document.getElementById('espace-quotidien'), focus = document.getElementById('espace-focus');
+      let down = false;
+      const follow = e => {
+        const r = pill.getBoundingClientRect();
+        const want = e.clientX > r.left + r.width / 2 ? focus : quotidien;
+        if (!want.checked) { want.checked = true; want.dispatchEvent(new Event('change', { bubbles: true })); }
+      };
+      pill.addEventListener('pointerdown', e => { if (e.button === 0) down = true; });
+      addEventListener('pointermove', e => { if (down) follow(e); }, { passive: true });
+      addEventListener('pointerup', () => { down = false; });
+      addEventListener('pointercancel', () => { down = false; });
+    }
+    // Subtle haptic feedback (phone and tablet, never with reduced motion). The web API only offers short
+    // pulses: it does not exist on iPhone / iPad, and Android may ignore it without a recent gesture.
+    if (navigator.vibrate && matchMedia('(hover: none)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const tick = ms => navigator.vibrate(ms);
+      document.querySelectorAll('.mode input').forEach(r => r.addEventListener('change', () => tick(10)));  // the pill switches
+      document.querySelectorAll('.playable').forEach(b => b.addEventListener('click', () => tick(6)));       // play / stop
+      document.querySelectorAll('a.download, .badge, .lang').forEach(a => a.addEventListener('click', () => tick(6)));
+      const rail = document.querySelector('.showcase');                                                       // a notch for each phone
+      if (rail) {
+        let last = -1, t;
+        const snap = () => {
+          const i = Math.round(rail.scrollLeft / (rail.children[1] ? rail.children[1].offsetLeft - rail.children[0].offsetLeft : 1));
+          if (last >= 0 && i !== last) tick(5);
+          last = i;
+        };
+        snap();
+        rail.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(snap, 120); }, { passive: true });
+      }
+    }
     // Raking light: desktop with a mouse only, never with reduced motion.
     // A page halo follows the cursor gently; each glass card lights its hairline under it.
     if (matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {

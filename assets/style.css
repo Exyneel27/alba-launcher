@@ -206,6 +206,7 @@ a:hover { text-decoration-thickness: 2px; }
   transition: color 0.3s ease, transform 0.18s var(--spring);
 }
 .mode label:active { transform: scale(0.96); }
+.mode { touch-action: pan-y; -webkit-user-select: none; user-select: none; } /* glisser horizontalement change d'espace, le défilement vertical reste libre */
 .mode input:checked + label { color: var(--obsidian); }
 .mode input:focus-visible + label { outline: 2px solid var(--dawn); outline-offset: 2px; }
 .mode .thumb {
@@ -396,7 +397,7 @@ section[aria-labelledby="chapitres"]::before, #telecharger::before {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 40rem 26rem at 24% 21.5rem, rgba(233, 167, 126, 0.26), rgba(233, 167, 126, 0.10) 45%, transparent 100%),
+    radial-gradient(ellipse 40rem 26rem at 24% 21.5rem, rgba(233, 167, 126, 0.17), rgba(233, 167, 126, 0.06) 45%, transparent 100%),
     radial-gradient(ellipse 30rem 22rem at 92% 80%, rgba(120, 140, 190, 0.13), transparent 100%);
   -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 10%, #000 72%, transparent 100%);
   mask-image: linear-gradient(180deg, transparent 0, #000 10%, #000 72%, transparent 100%);
