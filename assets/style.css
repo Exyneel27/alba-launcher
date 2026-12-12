@@ -382,17 +382,24 @@ body:has(#espace-focus:checked) .playable .v-daily { pointer-events: none; }
 
 /* Verre fumé tangible : une brume minérale derrière les grandes cartes donne au flou quelque chose à réfracter,
    et la surface gagne un dégradé, un reflet de bord plus net et une ombre portée. */
-section[aria-labelledby="chapitres"], #telecharger { position: relative; isolation: isolate; overflow-x: clip; }
+section[aria-labelledby="chapitres"], #telecharger { position: relative; isolation: isolate; }
+/* La brume prend toute la largeur de la fenêtre et s'efface sur tous ses bords (masque), sans arête droite.
+   La lumière vient du haut gauche : le halo doré y est le plus dense et se dissipe en diagonale. */
 section[aria-labelledby="chapitres"]::before, #telecharger::before {
   content: "";
   position: absolute;
-  inset: 0;
+  top: -9rem;
+  bottom: -7rem;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(34rem 22rem at 14% 28%, rgba(233, 167, 126, 0.17), transparent 70%),
-    radial-gradient(30rem 22rem at 88% 72%, rgba(120, 140, 190, 0.14), transparent 70%),
-    radial-gradient(24rem 16rem at 60% 6%, rgba(217, 183, 121, 0.08), transparent 70%);
+    radial-gradient(ellipse 46rem 32rem at 4% 8%, rgba(233, 167, 126, 0.27), rgba(233, 167, 126, 0.10) 45%, transparent 100%),
+    radial-gradient(ellipse 30rem 22rem at 92% 80%, rgba(120, 140, 190, 0.13), transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 22%, #000 72%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 22%, #000 72%, transparent 100%);
 }
 .chapters .glass, #telecharger .card.glass {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.025) 38%, rgba(8, 9, 13, 0.5));
