@@ -38,8 +38,9 @@
           <a class="badge" href="https://github.com/ImranR98/Obtainium">Suivre avec Obtainium</a>
         </div>
       </div>
-      <div class="phone glass">
-        <img src="assets/screens/v2/vitrine.webp" alt="Accueil d'Alba 2.0 sur une dune noire : horloge, 8 applis en verre fumé, pilule Quotidien / Focus" width="720" height="1616" fetchpriority="high">
+      <div class="phone glass swap">
+        <img class="s-daily" src="assets/screens/v2/vitrine.webp" alt="Accueil d'Alba 2.0 sur une dune noire : horloge, 8 applis en verre fumé, pilule Quotidien / Focus" width="720" height="1616">
+        <img class="s-focus" src="assets/screens/v2/vitrine-focus.webp" alt="Accueil d'Alba 2.0 en mode Focus : icônes monochromes, une seule tâche à la fois" width="720" height="1616">
       </div>
     </div>
 
@@ -112,14 +113,14 @@
 
     <section class="wrap" aria-labelledby="vitrine">
       <h2 id="vitrine">À voir en mouvement.</h2>
-      <p class="lede">Captures réelles sur un Pixel 10, sans retouche. La vidéo à 60 images/s est un enregistrement d'écran : le 120 Hz se voit au doigt, pas sur un fichier.</p>
+      <p class="lede">Captures réelles sur un Pixel 10, sans retouche. Survolez un téléphone pour lancer sa vidéo (sur mobile, touchez-le). Enregistrées à 60 images/s : le 120 Hz se ressent au doigt, il ne se voit pas dans un fichier.</p>
       <ul class="showcase">
-        <li><figure><div class="phone glass"><video muted loop playsinline autoplay preload="metadata" poster="assets/screens/v2/dock-poster.webp" width="540" height="1212" aria-label="Glisser une icône du dock pour la réordonner"><source src="assets/demo-dock-v2.mp4" type="video/mp4"></video></div>
+        <li><figure><div class="phone glass playable"><video muted loop playsinline preload="metadata" controls poster="assets/screens/v2/dock-poster.webp" width="540" height="1212" aria-label="Réorganiser le dock par glisser-déplacer"><source src="assets/demo-dock-v2.mp4" type="video/mp4"></video></div>
           <figcaption><strong>Dock</strong>Glisser, écarter, poser.</figcaption></figure></li>
-        <li><figure><div class="phone glass"><video muted loop playsinline autoplay preload="metadata" poster="assets/screens/v2/tiroir-poster.webp" width="540" height="1212" aria-label="Tiroir : ouverture, onde de la réglette A–Z sous le pouce, retour à l'accueil"><source src="assets/demo-tiroir-v2.mp4" type="video/mp4"></video></div>
+        <li><figure><div class="phone glass playable"><video muted loop playsinline preload="metadata" controls poster="assets/screens/v2/reglette-poster.webp" width="540" height="1212" aria-label="Tiroir : l'onde de la réglette A–Z sous le pouce"><source src="assets/demo-reglette-v2.mp4" type="video/mp4"></video></div>
           <figcaption><strong>Réglette A–Z</strong>L'onde suit le pouce.</figcaption></figure></li>
-        <li><figure><div class="phone glass"><img src="assets/screens/v2/menu.webp" alt="Menu d'appui long : Désinstaller, Marquer distrayante, Infos sur l'appli, Placer dans le dock" width="720" height="1616" loading="lazy"></div>
-          <figcaption><strong>Menu</strong>Un appui long, aucune attente.</figcaption></figure></li>
+        <li><figure><div class="phone glass playable"><video muted loop playsinline preload="metadata" controls poster="assets/screens/v2/menu-poster.webp" width="540" height="1212" aria-label="Menu d'appui long : placer une appli dans le dock"><source src="assets/demo-menu-v2.mp4" type="video/mp4"></video></div>
+          <figcaption><strong>Menu</strong>Un appui long, puis « Placer dans le dock ».</figcaption></figure></li>
       </ul>
     </section>
 
@@ -209,9 +210,20 @@ apksigner verify --print-certs \
   </footer>
 
   <script>
-    // Mouvement réduit : la vidéo ne démarre que sur demande.
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      for (const v of document.querySelectorAll('video')) { v.removeAttribute('autoplay'); v.pause(); v.controls = true; }
+    // Vidéos : jamais toutes à la fois. Survol (souris) ou toucher pour lancer, retour à l'image fixe en quittant.
+    {
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const hover = matchMedia('(hover: hover) and (pointer: fine)').matches;
+      const vids = [...document.querySelectorAll('.playable video')];
+      const stop = v => { v.pause(); v.currentTime = 0; v.parentElement.classList.remove('playing'); };
+      const play = v => { vids.forEach(o => o !== v && stop(o)); v.play().then(() => v.parentElement.classList.add('playing')).catch(() => {}); };
+      for (const v of vids) {
+        if (still) continue; // mouvement réduit : commandes natives, aucun lancement automatique
+        v.controls = false;
+        const box = v.parentElement;
+        if (hover) { box.addEventListener('pointerenter', () => play(v)); box.addEventListener('pointerleave', () => stop(v)); }
+        else box.addEventListener('click', () => (v.paused ? play(v) : stop(v)));
+      }
     }
     // Lumière rasante : bureau et souris seulement, jamais en mouvement réduit.
     // Le halo de page suit le curseur en douceur ; chaque carte de verre y allume son liseré.

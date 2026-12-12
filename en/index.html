@@ -38,8 +38,9 @@
           <a class="badge" href="https://github.com/ImranR98/Obtainium">Track with Obtainium</a>
         </div>
       </div>
-      <div class="phone glass">
-        <img src="../assets/screens/v2/vitrine.webp" alt="Alba 2.0 home screen over a black dune: clock, 8 smoked-glass apps, Daily / Focus pill" width="720" height="1616" fetchpriority="high">
+      <div class="phone glass swap">
+        <img class="s-daily" src="../assets/screens/v2/vitrine.webp" alt="Alba 2.0 home screen over a black dune: clock, 8 smoked-glass apps, Daily / Focus pill" width="720" height="1616">
+        <img class="s-focus" src="../assets/screens/v2/vitrine-focus.webp" alt="Alba 2.0 home screen in Focus mode: monochrome icons, one task at a time" width="720" height="1616">
       </div>
     </div>
 
@@ -112,14 +113,14 @@
 
     <section class="wrap" aria-labelledby="showcase">
       <h2 id="showcase">See it move.</h2>
-      <p class="lede">Real captures on a Pixel 10, unedited. The 60 fps video is a screen recording: 120 Hz is felt under the finger, not seen in a file.</p>
+      <p class="lede">Real captures on a Pixel 10, unedited. Hover a phone to play its video (on mobile, tap it). Recorded at 60 fps: 120 Hz is felt under the finger, not seen in a file.</p>
       <ul class="showcase">
-        <li><figure><div class="phone glass"><video muted loop playsinline autoplay preload="metadata" poster="../assets/screens/v2/dock-poster.webp" width="540" height="1212" aria-label="Dragging a dock icon to reorder it"><source src="../assets/demo-dock-v2.mp4" type="video/mp4"></video></div>
+        <li><figure><div class="phone glass playable"><video muted loop playsinline preload="metadata" controls poster="../assets/screens/v2/dock-poster.webp" width="540" height="1212" aria-label="Rearranging the dock by drag and drop"><source src="../assets/demo-dock-v2.mp4" type="video/mp4"></video></div>
           <figcaption><strong>Dock</strong>Drag, part, drop.</figcaption></figure></li>
-        <li><figure><div class="phone glass"><video muted loop playsinline autoplay preload="metadata" poster="../assets/screens/v2/tiroir-poster.webp" width="540" height="1212" aria-label="Drawer: opening, the A–Z rail wave under the thumb, back to home"><source src="../assets/demo-tiroir-v2.mp4" type="video/mp4"></video></div>
+        <li><figure><div class="phone glass playable"><video muted loop playsinline preload="metadata" controls poster="../assets/screens/v2/reglette-poster.webp" width="540" height="1212" aria-label="Drawer: the A–Z rail wave under the thumb"><source src="../assets/demo-reglette-v2.mp4" type="video/mp4"></video></div>
           <figcaption><strong>A–Z rail</strong>The wave follows your thumb.</figcaption></figure></li>
-        <li><figure><div class="phone glass"><img src="../assets/screens/v2/menu.webp" alt="Long-press menu: Uninstall, Mark as distracting, App info, Place in dock" width="720" height="1616" loading="lazy"></div>
-          <figcaption><strong>Menu</strong>A long press, no waiting.</figcaption></figure></li>
+        <li><figure><div class="phone glass playable"><video muted loop playsinline preload="metadata" controls poster="../assets/screens/v2/menu-poster.webp" width="540" height="1212" aria-label="Long-press menu: placing an app in the dock"><source src="../assets/demo-menu-v2.mp4" type="video/mp4"></video></div>
+          <figcaption><strong>Menu</strong>A long press, then “Place in dock”.</figcaption></figure></li>
       </ul>
     </section>
 
@@ -209,9 +210,20 @@ apksigner verify --print-certs \
   </footer>
 
   <script>
-    // Reduced motion: the video only plays on request.
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      for (const v of document.querySelectorAll('video')) { v.removeAttribute('autoplay'); v.pause(); v.controls = true; }
+    // Videos: never all at once. Hover (mouse) or tap to play, back to the still frame on leave.
+    {
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const hover = matchMedia('(hover: hover) and (pointer: fine)').matches;
+      const vids = [...document.querySelectorAll('.playable video')];
+      const stop = v => { v.pause(); v.currentTime = 0; v.parentElement.classList.remove('playing'); };
+      const play = v => { vids.forEach(o => o !== v && stop(o)); v.play().then(() => v.parentElement.classList.add('playing')).catch(() => {}); };
+      for (const v of vids) {
+        if (still) continue; // reduced motion: native controls, no automatic playback
+        v.controls = false;
+        const box = v.parentElement;
+        if (hover) { box.addEventListener('pointerenter', () => play(v)); box.addEventListener('pointerleave', () => stop(v)); }
+        else box.addEventListener('click', () => (v.paused ? play(v) : stop(v)));
+      }
     }
     // Raking light: desktop with a mouse only, never with reduced motion.
     // A page halo follows the cursor gently; each glass card lights its hairline under it.
