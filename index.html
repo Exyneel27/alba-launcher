@@ -3,15 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Alba Launcher : un écran d'accueil calme pour Android</title>
-  <meta name="description" content="Écran d'accueil Android pensé pour le pouce. Sans publicité, sans pisteur, 100 % hors ligne.">
+  <title>Alba Launcher 2.0 « Obsidienne » : un écran d'accueil calme pour Android</title>
+  <meta name="description" content="Alba Launcher 2.0 « Obsidienne » : écran d'accueil Android pensé pour le pouce. Sans publicité, sans pisteur, sans permission Internet.">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#0b0f2a">
+  <meta name="theme-color" content="#07080c">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="alternate" hreflang="en" href="en/">
-  <link rel="stylesheet" href="assets/style.css?v=1.3.0">
+  <link rel="stylesheet" href="assets/style.css?v=2.0.0-draft">
 </head>
 <body>
+  <div class="torch" aria-hidden="true"></div>
+  <div class="hush" aria-hidden="true"></div>
+
   <header class="wrap top">
     <a class="brand" href="./"><img src="assets/icon.svg" alt="" width="36" height="36">Alba</a>
     <a class="lang" href="en/" hreflang="en" lang="en">English</a>
@@ -20,54 +23,124 @@
   <main>
     <div class="wrap hero">
       <div>
-        <h1>Un écran d'accueil calme, à portée de pouce.</h1>
-        <p>Vos applis essentielles en bas de l'écran, un geste pour le reste. Un mode Focus pensé pour les esprits TDAH.</p>
-        <p>Sans publicité, sans pisteur, sans accès à Internet.</p>
+        <p class="eyebrow accent">Version 2.0</p>
+        <h1>Le silence a une matière.</h1>
+        <p class="title2">Alba Launcher 2.0 <em class="accent">« Obsidienne »</em></p>
+        <p>Un écran d'accueil calme, à portée de pouce. Sans publicité, sans pisteur, sans accès à Internet.</p>
+        <p class="figures">0 octet émis · 0 image/s au repos · 120 Hz</p>
         <div class="actions">
-          <a class="download" href="https://github.com/Exyneel27/alba-launcher/releases/download/v1.3.0/alba-launcher-1.3.0.apk">
-            Télécharger Alba 1.3.0<small>APK pour Android 12 et plus, 3,7 Mo</small>
+          <!-- PLACEHOLDER : pointe vers la dernière publication tant que la v2.0.0 n'existe pas.
+               À remplacer par .../releases/download/v2.0.0/alba-launcher-2.0.0.apk à la sortie. -->
+          <a class="download" href="https://github.com/Exyneel27/alba-launcher/releases/latest">
+            Télécharger Alba 2.0<small>GitHub Releases · Android 12 et plus</small>
           </a>
-          <a href="#installer">Installer pas à pas</a>
+          <!-- PLACEHOLDER : lien vers le projet Obtainium, en attendant un badge dédié. -->
+          <a class="badge" href="https://github.com/ImranR98/Obtainium">Suivre avec Obtainium</a>
         </div>
       </div>
-      <div class="phone">
-        <video id="demo" autoplay muted loop playsinline preload="metadata" poster="assets/screens/fr/accueil.webp"
-               aria-label="Démonstration : gestes au pouce dans Alba">
-          <source src="assets/demo-fr.mp4" type="video/mp4">
-        </video>
+      <div class="phone glass">
+        <!-- PLACEHOLDER : capture vitrine « dune noire », 1080×2424 (WebP).
+             Remplacer le div par <img src="assets/screens/fr/vitrine.webp" alt="…" width="1080" height="2424"> -->
+        <div class="slot" role="img" aria-label="Capture d'écran de la version 2.0, à venir">Capture vitrine<br>à venir</div>
       </div>
     </div>
 
-    <section class="wrap" aria-labelledby="ecrans">
-      <h2 id="ecrans">Ce que vous verrez</h2>
-      <p class="lede">Captures réelles d'Alba 1.2 sur un Pixel 10, sans retouche.</p>
-      <ul class="shots">
-        <li><img src="assets/screens/fr/accueil.webp" alt="Accueil d'Alba : horloge, 8 applis en bas, pilule Quotidien / Focus" width="720" height="1616" loading="lazy">
-          <p><strong>Accueil</strong>8 applis fixes, au pouce. L'horloge se teinte doucement avec l'aube.</p></li>
-        <li><img src="assets/screens/fr/glisser.webp" alt="Glisser-Relâcher sur l'Appareil photo : trois raccourcis, « Prendre un selfie » survolé" width="720" height="1616" loading="lazy">
-          <p><strong>Glisser-Relâcher</strong>Posez le doigt, glissez vers le haut, relâchez sur une action.</p></li>
-        <li><img src="assets/screens/fr/focus.webp" alt="Mode Focus : icônes monochromes, tâche en cours et minuteur visuel" width="720" height="1616" loading="lazy">
-          <p><strong>Focus</strong>Une seule tâche, un minuteur qui se vide sous vos yeux, des couleurs apaisées.</p></li>
-        <li><img src="assets/screens/fr/tiroir.webp" alt="Tiroir d'applis avec réglette alphabétique" width="720" height="1616" loading="lazy">
-          <p><strong>Tiroir</strong>Glissez vers le haut. La réglette A–Z suit le pouce.</p></li>
-        <li><img src="assets/screens/fr/recherche.webp" alt="Recherche Éclair : calcul 12*8+4 = 100 affiché en direct au-dessus de la barre" width="720" height="1616" loading="lazy">
-          <p><strong>Recherche Éclair</strong>Glissez vers le bas : le clavier est déjà là. Elle calcule aussi.</p></li>
+    <!-- Démonstrateur : réplique du sélecteur Quotidien | Focus. Sans JavaScript (radios + :has). -->
+    <section class="wrap demo stage" aria-labelledby="demo-titre">
+      <h2 id="demo-titre">Deux espaces, un seul geste.</h2>
+      <div class="mode glass" role="radiogroup" aria-label="Espace">
+        <input type="radio" name="espace" id="espace-quotidien" checked>
+        <label for="espace-quotidien">Quotidien</label>
+        <input type="radio" name="espace" id="espace-focus">
+        <label for="espace-focus">Focus</label>
+        <span class="thumb" aria-hidden="true"></span>
+      </div>
+      <div class="says" aria-live="polite">
+        <p class="when-daily">Le jour, tout est à portée.</p>
+        <p class="when-focus">Une seule tâche. Le reste attend.</p>
+      </div>
+      <div class="reveal"><div><p>Le bruit s'efface. L'essentiel demeure.</p></div></div>
+    </section>
+
+    <section class="wrap" aria-labelledby="chapitres">
+      <h2 id="chapitres">Obsidienne, en quatre temps.</h2>
+      <p class="lede">Ce que la version 2.0 change, et rien d'autre.</p>
+      <ol class="chapters">
+        <li class="glass">
+          <p class="num accent">I</p>
+          <h3>Matière minérale</h3>
+          <p class="tag">Le verre garde la lumière.</p>
+          <ul>
+            <li>Des icônes rondes en verre fumé, pour toutes les applis.</li>
+            <li>Des couleurs étalonnées en OKLCH, d'un ton harmonisé.</li>
+            <li>L'Agenda affiche le jour du mois.</li>
+            <li>Un repli harmonisé quand une appli n'a pas d'icône monochrome.</li>
+          </ul>
+        </li>
+        <li class="glass">
+          <p class="num accent">II</p>
+          <h3>Cinétique 120 Hz au pouce</h3>
+          <p class="tag">Ça suit le doigt.</p>
+          <ul>
+            <li>Dock à réarranger par glisser-déplacer, avec ressorts et légère inclinaison.</li>
+            <li>Réglette A–Z qui ondule sous le pouce (fenêtre de Hann).</li>
+            <li>Menu d'appui long immédiat : infos, désinstallation.</li>
+            <li>« Placer dans le dock » depuis le tiroir.</li>
+          </ul>
+        </li>
+        <li class="glass">
+          <p class="num accent">III</p>
+          <h3>Démonstration &amp; sanctuaire</h3>
+          <p class="tag">La découverte se fait en cascade.</p>
+          <ul>
+            <li>Une démonstration interactive, rejouable à tout moment depuis les réglages.</li>
+            <li>Quotidien et Focus clairement séparés, comme ci-dessus.</li>
+            <li>Les entrées du menu apparaissent en cascade, 35 ms de l'une à l'autre.</li>
+          </ul>
+        </li>
+        <li class="glass">
+          <p class="num accent">IV</p>
+          <h3>Pacte de confiance</h3>
+          <p class="tag">Rien ne sort.</p>
+          <ul>
+            <li>0 permission <code>INTERNET</code>.</li>
+            <li>0 image par seconde au repos.</li>
+            <li>Un journal d'erreurs, <code>AlbaLog</code>, qui reste sur l'appareil.</li>
+            <li>Des diagnostics 100 % locaux : vous décidez de ce que vous partagez.</li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+
+    <section class="wrap" aria-labelledby="vitrine">
+      <h2 id="vitrine">À voir en mouvement.</h2>
+      <!-- PLACEHOLDER : captures et vidéo 120 Hz de la v2.0.0, après le dogfooding.
+           Chaque .slot devient <img> (WebP) ou <video preload="none" muted loop playsinline poster="…"> (MP4 ≤ 1,5 Mo),
+           hébergés dans assets/, mêmes dimensions 1080×2424. -->
+      <p class="lede">Les captures et la vidéo de la 2.0 arrivent avec la publication.</p>
+      <ul class="showcase">
+        <li><figure><div class="phone glass"><div class="slot" role="img" aria-label="Vidéo 120 Hz du dock, à venir">Vidéo 120 Hz<br>à venir</div></div>
+          <figcaption><strong>Dock</strong>Glisser, écarter, poser.</figcaption></figure></li>
+        <li><figure><div class="phone glass"><div class="slot" role="img" aria-label="Capture de la réglette A–Z, à venir">Capture<br>à venir</div></div>
+          <figcaption><strong>Réglette A–Z</strong>L'onde suit le pouce.</figcaption></figure></li>
+        <li><figure><div class="phone glass"><div class="slot" role="img" aria-label="Capture du menu d'appui long, à venir">Capture<br>à venir</div></div>
+          <figcaption><strong>Menu</strong>Un appui long, aucune attente.</figcaption></figure></li>
       </ul>
-      <div class="rail" aria-hidden="true"><span></span></div>
     </section>
 
     <section class="wrap" id="telecharger" aria-labelledby="telecharger-titre">
       <h2 id="telecharger-titre">Télécharger</h2>
       <p class="lede">Alba est gratuite, sans compte et sans publicité. Vérifiez le fichier avant de l'installer.</p>
       <div class="get">
-      <div class="card">
-        <a class="download" href="https://github.com/Exyneel27/alba-launcher/releases/download/v1.3.0/alba-launcher-1.3.0.apk">
-          Télécharger Alba 1.3.0<small>alba-launcher-1.3.0.apk, 3,7 Mo</small>
+      <div class="card glass">
+        <a class="download" href="https://github.com/Exyneel27/alba-launcher/releases/latest">
+          Télécharger Alba 2.0<small>alba-launcher-2.0.0.apk · GitHub Releases</small>
         </a>
         <dl>
           <div>
             <dt>Empreinte SHA-256 du fichier</dt>
-            <dd><span class="hash">212771e6b4a85c6928010a355f6eab2a1133b1bef33e0170fca25478140b3d8f</span></dd>
+            <!-- PLACEHOLDER : à renseigner avec l'APK signé de la 2.0.0. -->
+            <dd><span class="hash todo">Publiée avec la version 2.0.0.</span></dd>
           </div>
           <div>
             <dt>Empreinte SHA-256 du certificat de signature (identique pour toutes les versions)</dt>
@@ -75,23 +148,19 @@
           </div>
           <div>
             <dt>Vérifier sur un ordinateur</dt>
-            <dd><pre><code>sha256sum alba-launcher-1.3.0.apk
-apksigner verify --print-certs \\
-  alba-launcher-1.3.0.apk</code></pre></dd>
+            <dd><pre><code>sha256sum alba-launcher-2.0.0.apk
+apksigner verify --print-certs \
+  alba-launcher-2.0.0.apk</code></pre></dd>
           </div>
         </dl>
       </div>
-      <div class="card news">
-        <h3>Nouveautés de la 1.3.0</h3>
+      <div class="card news glass">
+        <h3>Suivre les versions</h3>
         <ul>
-          <li>Réglage « Ordre du tiroir » : de A à Z ou de Z à A, réglette comprise.</li>
-          <li>Réglage « Disposition du dock » : 1 ligne (4 applis) ou 2 lignes (8 applis).</li>
-          <li>Fin de Focus : revue des idées (tout copier, marquer comme faites, ou terminer).</li>
-          <li>Le flou du fond d'écran suit l'ouverture du tiroir sans saccades.</li>
-          <li>La feuille de configuration d'un emplacement du dock s'ouvre sans rebond.</li>
+          <li>Compatible Obtainium : il suit les publications GitHub à la place d'Alba.</li>
+          <li>Android 12 à 17.</li>
         </ul>
-        <p>Android 12 à 17</p>
-        <p>Compatible Obtainium, qui peut suivre les nouvelles versions à la place d'Alba</p>
+        <p>Alba ne cherche pas ses mises à jour : elle n'a pas accès à Internet.</p>
       </div>
       </div>
     </section>
@@ -102,15 +171,15 @@ apksigner verify --print-certs \\
       <div class="facts">
         <div>
           <h3>Aucune connexion Internet</h3>
-          <p>Alba ne demande pas la permission <code>INTERNET</code> : Android lui interdit tout échange réseau. Rien ne quitte votre téléphone.</p>
-          <p>Les trois permissions demandées, et leur raison :</p>
+          <p>Alba ne demande pas la permission <code>INTERNET</code>. Les quatre permissions demandées, et leur raison :</p>
           <ul class="perms">
             <li><code>READ_CONTACTS</code><br>recherche de contacts, si vous l'activez</li>
             <li><code>POST_NOTIFICATIONS</code><br>fin du minuteur, rappel d'intention</li>
             <li><code>SCHEDULE_EXACT_ALARM</code><br>minuteur à l'heure exacte</li>
+            <li><code>REQUEST_DELETE_PACKAGES</code><br>désinstallation depuis le menu d'appui long, uniquement sur votre demande</li>
           </ul>
-          <pre><code>aapt2 dump permissions \\
-  alba-launcher-1.3.0.apk</code></pre>
+          <pre><code>aapt2 dump permissions \
+  alba-launcher-2.0.0.apk</code></pre>
         </div>
         <div>
           <h3>Pourquoi le code reste privé</h3>
@@ -124,33 +193,51 @@ apksigner verify --print-certs \\
             <li>Si Google Play Protect affiche un avertissement : touchez « Plus de détails », puis « Installer quand même ». C'est l'avertissement habituel pour une appli installée hors du Play Store.</li>
             <li>Revenez à l'écran d'accueil et choisissez Alba comme appli par défaut.</li>
           </ol>
-          <p>Alba ne cherche pas elle-même ses mises à jour : elle n'a pas accès à Internet. Revenez ici de temps en temps, ou laissez Obtainium suivre les nouvelles versions.</p>
         </div>
       </div>
+    </section>
+
+    <section class="wrap" aria-labelledby="communaute">
+      <h2 id="communaute">Un souci, une idée ?</h2>
+      <p class="lede">Les retours calmes et précis sont les bienvenus.</p>
+      <ul class="links">
+        <li><a class="badge" href="https://github.com/Exyneel27/alba-launcher/issues">Ouvrir un ticket sur GitHub</a></li>
+        <!-- PLACEHOLDER : fil XDA de la 1.2, à remplacer par celui de la 2.0 s'il y en a un. -->
+        <li><a class="badge" href="https://xdaforums.com/t/app-12-alba-launcher-v1-2-thumb-first-calm-adhd-100-offline-no-internet-perm.4811721/">Discuter sur XDA Forums</a></li>
+      </ul>
     </section>
   </main>
 
   <footer class="wrap">
-    <p>Un souci, une idée ? <a href="https://github.com/Exyneel27/alba-launcher/issues">Ouvrez un ticket sur GitHub</a>.</p>
-    <p>Cette page ne charge aucune police, aucun script ni aucun service externe.</p>
+    <p>Cette page ne charge aucune police, aucun pisteur ni aucun service externe.</p>
+    <p class="wink">La suite se prépare dans le calme.</p>
   </footer>
 
   <script>
-    // Mouvement réduit : la démonstration ne démarre que sur demande.
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const v = document.getElementById('demo');
-      v.removeAttribute('autoplay'); v.pause(); v.controls = true;
+    // Lumière rasante : bureau et souris seulement, jamais en mouvement réduit.
+    // Le halo de page suit le curseur en douceur ; chaque carte de verre y allume son liseré.
+    if (matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
+      const torch = document.querySelector('.torch');
+      const glass = [...document.querySelectorAll('.glass')];
+      let tx = 0, ty = 0, x = 0, y = 0, run = false;
+      const frame = () => {
+        x += (tx - x) * 0.14; y += (ty - y) * 0.14;
+        torch.style.setProperty('--mx', x + 'px'); torch.style.setProperty('--my', y + 'px');
+        for (const g of glass) {
+          const r = g.getBoundingClientRect();
+          if (r.bottom < -300 || r.top > innerHeight + 300) continue;
+          g.style.setProperty('--cx', x - r.left + 'px'); g.style.setProperty('--cy', y - r.top + 'px');
+        }
+        run = Math.abs(tx - x) + Math.abs(ty - y) > 0.5;
+        if (run) requestAnimationFrame(frame);
+      };
+      addEventListener('pointermove', e => {
+        tx = e.clientX; ty = e.clientY;
+        if (!torch.classList.contains('on')) { x = tx; y = ty; torch.classList.add('on'); }
+        if (!run) { run = true; requestAnimationFrame(frame); }
+      }, { passive: true });
+      document.documentElement.addEventListener('mouseleave', () => torch.classList.remove('on'));
     }
-    // Pilule de verre sous les captures (mobile) : position et longueur suivent le défilement.
-    const shots = document.querySelector('.shots'), rail = document.querySelector('.rail');
-    const sync = () => {
-      const max = shots.scrollWidth - shots.clientWidth;
-      rail.style.setProperty('--size', max > 0 ? shots.clientWidth / shots.scrollWidth : 1);
-      rail.style.setProperty('--pos', max > 0 ? shots.scrollLeft / max : 0);
-    };
-    shots.addEventListener('scroll', sync, { passive: true });
-    addEventListener('resize', sync);
-    sync();
   </script>
 </body>
 </html>
