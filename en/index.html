@@ -234,7 +234,7 @@ apksigner verify --print-certs \
       const boxes = [...document.querySelectorAll('.playable')];
       const shown = b => b.querySelector(focusOn() ? '.v-focus' : '.v-daily');
       const hidden = b => b.querySelector(focusOn() ? '.v-daily' : '.v-focus');
-      const rest = v => { v.currentTime = +v.dataset.still || 0; }; // au repos, la vidéo montre son image-clé (celle du poster)
+      const rest = v => { if (v.readyState >= 1) v.currentTime = +v.dataset.still || 0; }; // au repos, la vidéo montre son image-clé (celle du poster)
       const stop = b => { b.querySelectorAll('video').forEach(v => { v.pause(); rest(v); }); b.classList.remove('playing'); };
       const play = b => { boxes.forEach(o => o !== b && stop(o)); b.classList.add('playing'); const v = shown(b); v.currentTime = 0; v.play().catch(() => {}); };
       if (!still) {
