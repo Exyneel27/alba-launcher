@@ -104,6 +104,8 @@ aapt2 dump permissions alba-launcher-2.0.0.apk
 
 Alba ne cherche pas elle-même ses mises à jour, puisqu'elle n'a pas accès à Internet. Repassez de temps en temps sur la page des [versions](https://github.com/Exyneel27/alba-launcher/releases), ou laissez [Obtainium](https://github.com/ImranR98/Obtainium) suivre les nouvelles versions.
 
+**Bêta fermée sur Google Play** : [rejoignez le groupe Google](https://groups.google.com/g/alba-launcher-testers), puis ouvrez [le lien du test](https://play.google.com/apps/testing/fr.exyneel_27.albalauncher) avec le même compte et installez Alba depuis Google Play. La version Play est signée par Google : elle ne s'installe pas par-dessus l'APK. Exportez vos réglages (Réglages › Infos), désinstallez l'APK, puis importez-les.
+
 Discussion et astuces sur [XDA Forums](https://xdaforums.com/t/app-12-alba-launcher-2-0-obsidian-a-home-screen-made-for-your-thumb-calm-glassy-100-offline-no-internet-permission.4811721/).
 
 ## Transparence
