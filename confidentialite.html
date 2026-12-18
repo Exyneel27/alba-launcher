@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Politique de confidentialité · Alba Launcher</title>
+  <meta name="description" content="Alba Launcher ne collecte, ne transmet et ne partage aucune donnée : aucun accès à Internet, aucune publicité, aucun pisteur.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#07080c">
+  <link rel="icon" href="assets/icon-v2.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="en" href="en/privacy.html">
+  <style>
+    :root{color-scheme:dark}
+    *{box-sizing:border-box}
+    body{margin:0;background:#07080c;color:#ece8e1;font:17px/1.65 Georgia,'Times New Roman',serif}
+    .wrap{max-width:720px;margin:0 auto;padding:0 20px}
+    header{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+    .brand{display:flex;align-items:center;gap:10px;color:#ece8e1;text-decoration:none;font-size:20px}
+    .lang{color:#b8b5af;text-decoration:none;font:15px system-ui,sans-serif;border:1px solid #2e313a;border-radius:999px;padding:6px 14px}
+    h1{font-weight:400;font-size:clamp(30px,6vw,40px);line-height:1.2;margin:28px 0 6px}
+    h2{font-weight:400;font-size:24px;color:#d9b779;margin:40px 0 8px}
+    p,li{color:#d6d2cb}
+    ul{padding-left:22px}
+    li{margin:6px 0}
+    a{color:#d9b779}
+    .lead{font-size:19px;color:#ece8e1;background:#10131a;border:1px solid #2e313a;border-radius:20px;padding:18px 22px;margin:22px 0}
+    .meta{color:#b8b5af;font:15px system-ui,sans-serif}
+    code{font:14px ui-monospace,monospace;background:#151821;border-radius:6px;padding:1px 6px;color:#ece8e1}
+    footer{margin:56px 0 40px;color:#b8b5af;font:15px system-ui,sans-serif}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./"><img src="assets/icon-v2.svg" alt="" width="32" height="32">Alba</a>
+      <a class="lang" href="en/privacy.html" hreflang="en" lang="en">English</a>
+    </header>
+
+    <main>
+      <h1>Politique de confidentialité</h1>
+      <p class="meta">Alba Launcher · Dernière mise à jour : 18 décembre 2026</p>
+
+      <p class="lead">Alba ne collecte, ne transmet et ne partage aucune donnée. Elle n'a pas accès à Internet, ne contient aucune publicité ni aucun pisteur, et ne demande aucun compte. Tout ce qu'elle retient reste sur votre téléphone.</p>
+
+      <h2>Qui est responsable</h2>
+      <p>Alba Launcher (identifiant <code>fr.exyneel_27.albalauncher</code>) est publiée par Exyneel_27. Contact : <a href="mailto:alba.launcher@proton.me">alba.launcher@proton.me</a>.</p>
+
+      <h2>Aucune connexion au réseau</h2>
+      <p>L'application ne déclare pas la permission Internet d'Android : elle est techniquement incapable d'envoyer la moindre donnée. Elle ne contient aucune bibliothèque de publicité, de mesure d'audience ou de rapport de plantage automatique. Le développeur ne reçoit rien de votre usage.</p>
+
+      <h2>Ce qui reste sur votre téléphone</h2>
+      <p>Pour fonctionner, Alba garde dans son espace privé, sur l'appareil seulement :</p>
+      <ul>
+        <li>vos réglages, les applis de votre écran d'accueil, vos espaces et leurs règles horaires ;</li>
+        <li>en mode Focus : la tâche en cours, le minuteur et les idées que vous notez ;</li>
+        <li>l'historique de vos 300 derniers lancements d'applis, pour la rangée de suggestions, et un journal du bilan conservé 30 jours.</li>
+      </ul>
+      <p>Vous effacez l'historique depuis les Réglages d'Alba ; tout disparaît aussi en désinstallant l'application ou en effaçant ses données dans les réglages d'Android. La sauvegarde automatique d'Android est désactivée pour Alba : rien n'est copié dans un cloud ni transféré vers un autre téléphone.</p>
+
+      <h2>Les permissions, et pourquoi</h2>
+      <ul>
+        <li><strong>Liste des applis :</strong> Alba lit la liste des applications lançables, uniquement pour les afficher et les ouvrir. Elle n'utilise pas la permission qui permet de lister toutes les applis.</li>
+        <li><strong>Contacts (facultative) :</strong> demandée seulement si vous activez la recherche de contacts. Les noms et numéros sont lus pour la recherche et gardés en mémoire pendant l'usage ; ils ne sont ni enregistrés, ni exportés, ni envoyés.</li>
+        <li><strong>Notifications et alarmes (facultatives) :</strong> pour les rappels locaux de fin de minuteur et de fin d'ouverture avec intention.</li>
+        <li><strong>Désinstallation :</strong> permet d'ouvrir l'écran de désinstallation d'Android depuis le menu d'appui long. Alba ne désinstalle rien elle-même : vous confirmez toujours dans la fenêtre d'Android.</li>
+        <li><strong>Fond d'écran :</strong> Alba lit la luminosité du fond d'écran fournie par Android pour ajuster le contraste. Elle n'en garde aucune copie.</li>
+      </ul>
+
+      <h2>Export et import de la configuration</h2>
+      <p>Depuis les Réglages, vous pouvez exporter votre configuration dans un fichier JSON que vous choisissez vous-même, et la réimporter plus tard. Il contient vos réglages et vos emplacements (les identifiants des applis choisies), mais ni l'historique, ni vos tâches ou idées, ni vos contacts. Alba n'envoie ce fichier nulle part ; son stockage est votre affaire.</p>
+
+      <h2>Journal de diagnostic</h2>
+      <p>Alba tient un petit journal technique local (versions d'Alba et d'Android, modèle de l'appareil, événements internes et, en cas de plantage, la trace de l'erreur). Il n'est jamais envoyé automatiquement : il reste sur l'appareil, et il n'est partagé que si vous choisissez de l'envoyer vous-même, par l'appli de votre choix.</p>
+
+      <h2>Google Play</h2>
+      <p>Si vous installez Alba depuis Google Play, l'installation elle-même relève de la politique de Google. Alba n'en reçoit aucune donnée.</p>
+
+      <h2>Enfants</h2>
+      <p>Alba n'est pas destinée aux enfants de moins de 13 ans et ne recueille de toute façon aucune donnée.</p>
+
+      <h2>Vos droits</h2>
+      <p>Le développeur ne détient aucune donnée vous concernant : il n'y a donc rien à consulter, corriger ou supprimer chez lui. Vos données sont sur votre téléphone et sous votre seul contrôle.</p>
+
+      <h2>Modifications</h2>
+      <p>Si cette politique change, la nouvelle version est publiée sur cette page, avec sa date en haut.</p>
+    </main>
+
+    <footer>
+      <a href="./">Retour au site d'Alba</a>
+    </footer>
+  </div>
+</body>
+</html>
