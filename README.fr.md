@@ -1,6 +1,6 @@
-<p align="center"><img src="assets/icon.svg" width="96" height="96" alt="Alba"></p>
+<p align="center"><img src="assets/banner-2.0-fr.webp" width="860" alt="Alba Launcher 2.0 « Obsidienne » : cinq téléphones sur une dune noire. Sans pub, sans pisteur, 100 % hors ligne."></p>
 
-<h1 align="center">Alba Launcher</h1>
+<h3 align="center">Le silence a une matière.</h3>
 
 <p align="center">Un écran d'accueil Android calme, pensé pour le pouce.</p>
 
@@ -8,40 +8,57 @@
 <img src="https://img.shields.io/badge/Android-12%E2%80%9317-5e3b6c?style=flat-square" alt="Android 12 à 17">
 <img src="https://img.shields.io/badge/100%25-hors%20ligne-5e3b6c?style=flat-square" alt="100 % hors ligne">
 <img src="https://img.shields.io/badge/z%C3%A9ro-pub-5e3b6c?style=flat-square" alt="Zéro pub">
+<img src="https://img.shields.io/badge/aucune-permission%20INTERNET-5e3b6c?style=flat-square" alt="Aucune permission INTERNET">
 <img src="https://img.shields.io/badge/APK-~4%2C1%20Mo-5e3b6c?style=flat-square" alt="APK d'environ 4,1 Mo">
 </p>
 
 <p align="center">
+<a href="https://github.com/Exyneel27/alba-launcher/releases/latest"><b>Télécharger la 2.0</b></a> ·
 <a href="https://exyneel27.github.io/alba-launcher/">Site web</a> ·
 <a href="README.md">English</a> ·
-<a href="https://github.com/Exyneel27/alba-launcher/releases">Versions</a> ·
 <a href="https://github.com/Exyneel27/alba-launcher/issues">Signaler un problème</a>
 </p>
+
+## Nouveautés de la 2.0 « Obsidienne »
+
+- **Un dock qui bouge avec vous** : appui long sur une icône, poursuivez le geste pour la déplacer, les autres lui font place.
+- **Menu d'appui long** : les raccourcis de l'appli, ses informations, la désinstallation (vous confirmez toujours dans la fenêtre d'Android) et « Placer dans le dock ».
+- **Réglette A–Z avec une onde douce** qui suit le pouce dans le tiroir.
+- **Un onglet « Découvrir »** dans les Réglages : les gestes d'Alba, un par un, à essayer.
+- **Feuilles du Focus en verre fumé**, icônes plus vivantes mais calmes (la date du jour sur l'Agenda, un léger reflet sur le verre).
+- **Un journal d'erreurs local** (Réglages › Infos › Diagnostics) qui ne quitte jamais votre téléphone sans votre geste.
+- Les animations suivent la vitesse d'animation du système.
+
+## Captures
+
+<table>
+  <tr>
+    <td align="center" width="33%"><img src="assets/screens/readme/fr/home.webp" width="220" alt="Écran d'accueil d'Alba : fond de dunes, horloge, quatre applis et la pilule Quotidien / Focus"></td>
+    <td align="center" width="33%"><img src="assets/screens/readme/fr/focus.webp" width="220" alt="Espace Focus : barre de tâche au-dessus du dock, icônes monochromes"></td>
+    <td align="center" width="33%"><img src="assets/screens/readme/fr/task.webp" width="220" alt="Feuille Tâche en cours avec les minuteurs et les idées parasites"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Accueil</b><br><sub>8 applis sous le pouce, avec la pilule Quotidien / Focus</sub></td>
+    <td align="center"><b>Focus</b><br><sub>Une seule tâche à la fois, le reste se met en retrait</sub></td>
+    <td align="center"><b>Tâche en cours</b><br><sub>Un minuteur, et un endroit pour les idées parasites</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><img src="assets/screens/readme/fr/drawer.webp" width="220" alt="Tiroir avec l'onde de la réglette A–Z et les applis de la lettre N"></td>
+    <td align="center" width="33%"><img src="assets/screens/readme/fr/options.webp" width="220" alt="Menu d'appui long sur Appareil photo : scanner un code-barre, prendre une vidéo, prendre un selfie"></td>
+    <td align="center" width="33%"><img src="assets/screens/readme/fr/discover.webp" width="220" alt="Onglet Découvrir des Réglages : les gestes d'Alba avec des boutons Essayer"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Tiroir</b><br><sub>Glissez sur les lettres : les applis de la lettre apparaissent sous le pouce</sub></td>
+    <td align="center"><b>Appui long</b><br><sub>Les raccourcis de l'appli s'ouvrent sous votre doigt</sub></td>
+    <td align="center"><b>Découvrir</b><br><sub>Les gestes d'Alba, à essayer</sub></td>
+  </tr>
+</table>
 
 ## Pourquoi Alba ?
 
 La plupart des launchers empilent grilles sans fin, widgets et publicités, ou réduisent tout à une liste de texte.
 Alba garde un écran d'accueil familier, mais place l'essentiel à portée de votre pouce.
 Le verre dépoli est utilisé avec parcimonie pour laisser respirer votre fond d'écran, et chaque transition suit votre doigt à 120 Hz.
-
-## Captures
-
-<table>
-  <tr>
-    <td align="center" width="20%"><img src="assets/screens/fr/accueil.webp" width="150" alt="Écran d'accueil : horloge, 8 applis en bas et pilule Quotidien / Focus"></td>
-    <td align="center" width="20%"><img src="assets/screens/fr/glisser.webp" width="150" alt="Glisser-Relâcher sur Appareil photo avec trois raccourcis"></td>
-    <td align="center" width="20%"><img src="assets/screens/fr/focus.webp" width="150" alt="Espace Focus avec une tâche en cours et l'anneau du minuteur"></td>
-    <td align="center" width="20%"><img src="assets/screens/fr/tiroir.webp" width="150" alt="Tiroir d'applis avec la réglette A–Z et les applis suggérées"></td>
-    <td align="center" width="20%"><img src="assets/screens/fr/recherche.webp" width="150" alt="Recherche Éclair calculant 12*8+4 = 100"></td>
-  </tr>
-  <tr>
-    <td align="center"><b>Accueil</b><br><sub>8 applis sous le pouce, horloge teintée par l'aube</sub></td>
-    <td align="center"><b>Glisser-Relâcher</b><br><sub>Touchez, glissez, relâchez sur une action</sub></td>
-    <td align="center"><b>Focus</b><br><sub>Une tâche, un anneau qui se vide</sub></td>
-    <td align="center"><b>Tiroir</b><br><sub>Réglette A–Z, 4 applis probables</sub></td>
-    <td align="center"><b>Recherche Éclair</b><br><sub>Applis, calculs, idées, contacts</sub></td>
-  </tr>
-</table>
 
 ## Fonctionnalités
 
@@ -92,6 +109,7 @@ Discussion et astuces sur [XDA Forums](https://xdaforums.com/t/app-12-alba-launc
 ## Transparence
 
 - **Aucune permission `INTERNET`** : Android interdit tout échange réseau à Alba. Permissions demandées : `READ_CONTACTS` (recherche de contacts, si vous l'activez), `POST_NOTIFICATIONS` (fin du minuteur, rappel d'intention), `REQUEST_DELETE_PACKAGES` (désinstallation depuis le menu d'appui long, sur votre demande).
+- **Politique de confidentialité** : [à lire ici](https://exyneel27.github.io/alba-launcher/confidentialite.html), ou depuis Réglages › Infos dans l'appli.
 - **Code source privé**, pour éviter les copies republiées avec des publicités ou des pisteurs. Les permissions et la signature se vérifient directement dans l'APK.
 - **Installation** : si Google Play Protect affiche un avertissement, touchez « Plus de détails », puis « Installer quand même ».
 
@@ -99,4 +117,4 @@ Un souci, une idée ? [Ouvrez un ticket](https://github.com/Exyneel27/alba-launc
 
 ## Contact
 
-Pour un bug ou une suggestion, [ouvrez un ticket](https://github.com/Exyneel27/alba-launcher/issues) : les autres pourront lire la réponse. Pour un échange privé : `albalauncher@proton.me`.
+Pour un bug ou une suggestion, [ouvrez un ticket](https://github.com/Exyneel27/alba-launcher/issues) : les autres pourront lire la réponse. Pour un échange privé : `alba.launcher@proton.me`.

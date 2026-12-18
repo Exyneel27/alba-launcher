@@ -1,6 +1,6 @@
-<p align="center"><img src="assets/icon.svg" width="96" height="96" alt="Alba"></p>
+<p align="center"><img src="assets/banner-2.0.webp" width="860" alt="Alba Launcher 2.0 “Obsidian”: five phones on a black dune. No ads, no trackers, 100% offline."></p>
 
-<h1 align="center">Alba Launcher</h1>
+<h3 align="center">Silence has a texture.</h3>
 
 <p align="center">A calm Android home screen, built for your thumb.</p>
 
@@ -8,40 +8,57 @@
 <img src="https://img.shields.io/badge/Android-12%E2%80%9317-5e3b6c?style=flat-square" alt="Android 12–17">
 <img src="https://img.shields.io/badge/100%25-Offline-5e3b6c?style=flat-square" alt="100% Offline">
 <img src="https://img.shields.io/badge/Zero-Ads-5e3b6c?style=flat-square" alt="Zero Ads">
-<img src="https://img.shields.io/badge/APK-~3.7%20MB-5e3b6c?style=flat-square" alt="APK about 4.1 MB">
+<img src="https://img.shields.io/badge/No-INTERNET%20permission-5e3b6c?style=flat-square" alt="No INTERNET permission">
+<img src="https://img.shields.io/badge/APK-~4.1%20MB-5e3b6c?style=flat-square" alt="APK about 4.1 MB">
 </p>
 
 <p align="center">
+<a href="https://github.com/Exyneel27/alba-launcher/releases/latest"><b>Download 2.0</b></a> ·
 <a href="https://exyneel27.github.io/alba-launcher/en/">Website</a> ·
 <a href="README.fr.md">Version française</a> ·
-<a href="https://github.com/Exyneel27/alba-launcher/releases">Releases</a> ·
 <a href="https://github.com/Exyneel27/alba-launcher/issues">Report an issue</a>
 </p>
+
+## What's new in 2.0 “Obsidian”
+
+- **A dock that moves with you**: press and hold an icon, keep going to move it, the others make room.
+- **Long-press menu**: the app's shortcuts, its info, uninstall (you always confirm in Android's own dialog) and “Place in dock”.
+- **A–Z index with a soft wave** that follows your thumb in the drawer.
+- **A “Discover” tab** in Settings: Alba's gestures, one by one, ready to try.
+- **Smoked-glass Focus sheets**, livelier but calm icons (today's date on the Calendar, a subtle sheen on the glass).
+- **A local error log** (Settings › About › Diagnostics) that never leaves your phone without your action.
+- Animations follow the system animation speed.
+
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center" width="33%"><img src="assets/screens/readme/en/home.webp" width="220" alt="Alba home screen: dune wallpaper, clock, four apps and the Daily / Focus pill"></td>
+    <td align="center" width="33%"><img src="assets/screens/readme/en/focus.webp" width="220" alt="Focus space: a task bar above the dock, monochrome icons"></td>
+    <td align="center" width="33%"><img src="assets/screens/readme/en/task.webp" width="220" alt="Current task sheet with timer presets and stray ideas"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Home</b><br><sub>8 apps under your thumb, with the Daily / Focus pill</sub></td>
+    <td align="center"><b>Focus</b><br><sub>One task at a time, the rest steps back</sub></td>
+    <td align="center"><b>Current task</b><br><sub>A timer, and a place for stray ideas</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><img src="assets/screens/readme/en/drawer.webp" width="220" alt="Drawer with the A–Z index wave and the apps of the letter N"></td>
+    <td align="center" width="33%"><img src="assets/screens/readme/en/options.webp" width="220" alt="Long-press menu on Camera: scan a barcode, take a video, take a selfie"></td>
+    <td align="center" width="33%"><img src="assets/screens/readme/en/discover.webp" width="220" alt="Discover tab in Settings listing Alba's gestures with Try buttons"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Drawer</b><br><sub>Slide along the A–Z index: the letter's apps appear under your thumb</sub></td>
+    <td align="center"><b>Long press</b><br><sub>The app's shortcuts open under your finger</sub></td>
+    <td align="center"><b>Discover</b><br><sub>Alba's gestures, ready to try</sub></td>
+  </tr>
+</table>
 
 ## Why Alba?
 
 Most launchers either pile on endless grids, widgets and ads, or strip everything down to a list of text.
 Alba keeps a familiar home screen, but places everything you need within reach of your thumb.
 Frosted glass is used sparingly so your wallpaper can breathe, and every transition follows your finger at 120 Hz.
-
-## Screenshots
-
-<table>
-  <tr>
-    <td align="center" width="20%"><img src="assets/screens/en/accueil.webp" width="150" alt="Home screen with clock, 8 apps at the bottom and the Daily / Focus pill"></td>
-    <td align="center" width="20%"><img src="assets/screens/en/glisser.webp" width="150" alt="Slide and release on Camera showing three shortcuts"></td>
-    <td align="center" width="20%"><img src="assets/screens/en/focus.webp" width="150" alt="Focus space with a current task and a visual timer ring"></td>
-    <td align="center" width="20%"><img src="assets/screens/en/tiroir.webp" width="150" alt="App drawer with the A–Z scrubber and suggested apps"></td>
-    <td align="center" width="20%"><img src="assets/screens/en/recherche.webp" width="150" alt="Quick Search calculating 12*8+4 = 100"></td>
-  </tr>
-  <tr>
-    <td align="center"><b>Home</b><br><sub>8 apps under your thumb, clock tinted by the dawn</sub></td>
-    <td align="center"><b>Slide &amp; release</b><br><sub>Touch, slide up, release on an action</sub></td>
-    <td align="center"><b>Focus</b><br><sub>One task, a timer ring that empties</sub></td>
-    <td align="center"><b>Drawer</b><br><sub>A–Z scrubber, 4 likely apps</sub></td>
-    <td align="center"><b>Quick Search</b><br><sub>Apps, maths, ideas, contacts</sub></td>
-  </tr>
-</table>
 
 ## Key features
 
@@ -92,6 +109,7 @@ Discussion and tips on [XDA Forums](https://xdaforums.com/t/app-12-alba-launcher
 ## Transparency
 
 - **No `INTERNET` permission**: Android blocks all network access for Alba. Requested permissions: `READ_CONTACTS` (contact search, if you turn it on), `POST_NOTIFICATIONS` (timer end, intention reminder), `REQUEST_DELETE_PACKAGES` (uninstall from the long-press menu, on your request).
+- **Privacy policy**: [read it here](https://exyneel27.github.io/alba-launcher/en/privacy.html), or from Settings › About in the app.
 - **Private source code**, to prevent copies republished with ads or trackers. Permissions and signature can be checked straight from the APK.
 - **Installing**: if Google Play Protect shows a warning, tap “More details”, then “Install anyway”.
 
@@ -99,4 +117,4 @@ A problem or an idea? [Open an issue](https://github.com/Exyneel27/alba-launcher
 
 ## Contact
 
-For bug reports and suggestions, [open an issue](https://github.com/Exyneel27/alba-launcher/issues) so others can see the answer. For private messages: `albalauncher@proton.me`.
+For bug reports and suggestions, [open an issue](https://github.com/Exyneel27/alba-launcher/issues) so others can see the answer. For private messages: `alba.launcher@proton.me`.
