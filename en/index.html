@@ -3,151 +3,316 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Alba Launcher: a calm home screen for Android</title>
-  <meta name="description" content="An Android home screen built for your thumb. No ads, no trackers, 100% offline.">
+  <title>Alba Launcher 2.0 “Obsidian”: a calm home screen for Android</title>
+  <meta name="description" content="Alba Launcher 2.0 “Obsidian”: an Android home screen built for your thumb. No ads, no trackers, no Internet permission.">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#0b0f2a">
+  <meta name="theme-color" content="#07080c">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Alba Launcher">
+  <meta property="og:title" content="Alba Launcher 2.0 “Obsidian”">
+  <meta property="og:description" content="A calm Android home screen, within your thumb's reach. No ads, no trackers, no Internet permission.">
+  <meta property="og:url" content="https://exyneel27.github.io/alba-launcher/en/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:image" content="https://exyneel27.github.io/alba-launcher/assets/screens/v2/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Alba Launcher 2.0 “Obsidian”: five phones on a black dune. No ads, no trackers, 100% offline.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
   <link rel="alternate" hreflang="fr" href="../">
-  <link rel="stylesheet" href="../assets/style.css?v=1.3.1">
+  <link rel="stylesheet" href="../assets/style.css?v=2.0.0-draft">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Alba Launcher",
+    "alternateName": "Alba Launcher 2.0 “Obsidian”",
+    "softwareVersion": "2.0.0",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Android 12+",
+    "inLanguage": "en",
+    "url": "https://exyneel27.github.io/alba-launcher/en/",
+    "description": "Alba Launcher 2.0 “Obsidian”: an Android home screen built for your thumb. No ads, no trackers, no Internet permission.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+  }
+  </script>
 </head>
 <body>
+  <div class="torch" aria-hidden="true"></div>
+  <div class="hush" aria-hidden="true"></div>
+
   <header class="wrap top">
     <a class="brand" href="./"><img src="../assets/icon.svg" alt="" width="36" height="36">Alba</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#download">Download</a>
+      <a href="#transparency">Transparency</a>
+    </nav>
     <a class="lang" href="../" hreflang="fr" lang="fr">Français</a>
   </header>
 
   <main>
     <div class="wrap hero">
       <div>
-        <h1>A calm home screen, within thumb's reach.</h1>
-        <p>Your essential apps at the bottom of the screen, one gesture for everything else. A Focus mode designed with ADHD minds in mind.</p>
-        <p>No ads, no trackers, no Internet access.</p>
+        <p class="eyebrow accent">Version 2.0</p>
+        <h1>Silence has a texture.</h1>
+        <p class="title2">Alba Launcher 2.0 <em class="accent">“Obsidian”</em></p>
+        <p>A calm home screen, within your thumb's reach. No ads, no trackers, no Internet access.</p>
+        <p class="figures">0 bytes sent · 0 FPS at rest · 120 Hz</p>
         <div class="actions">
-          <a class="download" href="https://github.com/Exyneel27/alba-launcher/releases/download/v1.3.1/alba-launcher-1.3.1.apk">
-            Download Alba 1.3.1<small>APK for Android 12 and later, 3.7 MB</small>
+          <!-- PLACEHOLDER: points to the latest release until v2.0.0 exists.
+               Replace with .../releases/download/v2.0.0/alba-launcher-2.0.0.apk at release time. -->
+          <a class="download" href="https://github.com/Exyneel27/alba-launcher/releases/latest">
+            Download Alba 2.0<small>GitHub Releases · Android 12 and later</small>
           </a>
-          <a href="#install">Step-by-step install</a>
+          <!-- PLACEHOLDER: links to the Obtainium project until a dedicated badge exists. -->
+          <a class="badge" href="https://github.com/ImranR98/Obtainium">Track with Obtainium</a>
         </div>
       </div>
-      <div class="phone">
-        <video id="demo" autoplay muted loop playsinline preload="metadata" poster="../assets/screens/en/accueil.webp"
-               aria-label="Demo: thumb gestures in Alba">
-          <source src="../assets/demo-en.mp4" type="video/mp4">
-        </video>
+      <div class="device stage">
+        <div class="phone glass swap">
+          <img class="s-daily" fetchpriority="high" decoding="async" src="../assets/screens/v2/en/vitrine.webp" alt="Alba 2.0 home screen over a black dune: clock, 8 smoked-glass apps, Daily / Focus pill" width="720" height="1616">
+          <img class="s-focus" decoding="async" src="../assets/screens/v2/en/vitrine-focus.webp" alt="Alba 2.0 home screen in Focus mode: monochrome icons, one task at a time" width="720" height="1616">
+        </div>
+        <div class="mode glass" role="radiogroup" aria-label="Space">
+          <input type="radio" name="space" id="espace-quotidien" checked>
+          <label for="espace-quotidien">Daily</label>
+          <input type="radio" name="space" id="espace-focus">
+          <label for="espace-focus">Focus</label>
+          <span class="thumb" aria-hidden="true"></span>
+        </div>
+        <div class="says" aria-live="polite">
+          <p class="when-daily">By day, everything is within reach.</p>
+          <p class="when-focus">One task. The rest can wait.</p>
+        </div>
+        <div class="reveal"><div><p>The noise fades. What matters remains.</p></div></div>
       </div>
     </div>
 
-    <section class="wrap" aria-labelledby="screens">
-      <h2 id="screens">What you'll see</h2>
-      <p class="lede">Real screenshots of Alba 1.2 on a Pixel 10, unedited. The interface follows your phone's language (French or English).</p>
-      <ul class="shots">
-        <li><img src="../assets/screens/en/accueil.webp" alt="Alba home screen: clock, 8 apps at the bottom, Daily / Focus pill" width="720" height="1616" loading="lazy">
-          <p><strong>Home</strong>8 fixed apps, under your thumb. The clock warms gently at dawn.</p></li>
-        <li><img src="../assets/screens/en/glisser.webp" alt="Slide and release on Camera: three shortcuts, “Take a selfie” hovered" width="720" height="1616" loading="lazy">
-          <p><strong>Slide &amp; release</strong>Touch an icon, slide up, release on an action.</p></li>
-        <li><img src="../assets/screens/en/focus.webp" alt="Focus mode: monochrome icons, current task and visual timer" width="720" height="1616" loading="lazy">
-          <p><strong>Focus</strong>One task, a timer that empties before your eyes, calmer colours.</p></li>
-        <li><img src="../assets/screens/en/tiroir.webp" alt="App drawer with alphabet rail" width="720" height="1616" loading="lazy">
-          <p><strong>Drawer</strong>Slide up. The A–Z rail follows your thumb.</p></li>
-        <li><img src="../assets/screens/en/recherche.webp" alt="Quick Search: 12*8+4 = 100 shown live above the bar" width="720" height="1616" loading="lazy">
-          <p><strong>Quick Search</strong>Slide down: the keyboard is already there. It does maths too.</p></li>
-      </ul>
-      <div class="rail" aria-hidden="true"><span></span></div>
-    </section>
+
+
+    <figure class="wrap banner">
+      <img src="../assets/banner-2.0.webp" alt="Alba Launcher 2.0 “Obsidian”: five phones showing the Discover tab, the A–Z index, the home screen, Focus mode and the glass settings. No ads, no trackers, 100% offline." width="1024" height="500" loading="lazy" decoding="async">
+    </figure>
 
     <section class="wrap" id="download" aria-labelledby="download-title">
       <h2 id="download-title">Download</h2>
-      <p class="lede">Alba is free, with no account and no ads. Check the file before installing it.</p>
+      <p class="lede">Alba is free, with no account and no ads. Verify the file before you install it.</p>
       <div class="get">
-      <div class="card">
-        <a class="download" href="https://github.com/Exyneel27/alba-launcher/releases/download/v1.3.1/alba-launcher-1.3.1.apk">
-          Download Alba 1.3.1<small>alba-launcher-1.3.1.apk, 3.7 MB</small>
+      <div class="card glass">
+        <!-- PLACEHOLDER: points to the latest release until v2.0.0 exists.
+               Replace with .../releases/download/v2.0.0/alba-launcher-2.0.0.apk at release time. -->
+        <a class="download" href="https://github.com/Exyneel27/alba-launcher/releases/latest">
+          Download Alba 2.0<small>alba-launcher-2.0.0.apk · GitHub Releases</small>
         </a>
         <dl>
           <div>
             <dt>File SHA-256 fingerprint</dt>
-            <dd><span class="hash">10ac52e5c56f4b212f47d6644017e9a34ac5ad3b76138bc90c71311c3e94c54c</span></dd>
+            <!-- PLACEHOLDER: fill in with the signed 2.0.0 APK. -->
+            <dd><span class="hash todo">Published with version 2.0.0.</span></dd>
           </div>
           <div>
-            <dt>Signing certificate SHA-256 (the same for every version)</dt>
+            <dt>Signing certificate SHA-256 fingerprint (the same for every version)</dt>
             <dd><span class="hash">231d8ac99eb3aec0142dcd91ceb78961838c223e3b8d42a7b788b185903187c8</span></dd>
           </div>
           <div>
             <dt>Check on a computer</dt>
-            <dd><pre><code>sha256sum alba-launcher-1.3.1.apk
-apksigner verify --print-certs \\
-  alba-launcher-1.3.1.apk</code></pre></dd>
+            <dd><pre><code>sha256sum alba-launcher-2.0.0.apk
+apksigner verify --print-certs \
+  alba-launcher-2.0.0.apk</code></pre></dd>
           </div>
         </dl>
       </div>
-      <div class="card news">
-        <h3>Fixes in 1.3.1</h3>
+      <div class="card news glass">
+        <h3>Following releases</h3>
         <ul>
-          <li>The drawer keeps A–Z reading order in the full list.</li>
-          <li>The A–Z scrubber is drawn top-down, like the grid.</li>
-                                      </ul>
-        <p>Android 12 to 17</p>
-        <p>Works with Obtainium, which can track new versions on Alba's behalf</p>
+          <li>Obtainium-compatible: it tracks GitHub releases in Alba's place.</li>
+          <li>Android 12 to 17.</li>
+        </ul>
+        <p>Alba does not look for updates itself: it has no Internet access.</p>
       </div>
       </div>
     </section>
 
     <section class="wrap" aria-labelledby="transparency">
       <h2 id="transparency">Transparency</h2>
-      <p class="lede">What Alba does, what it doesn't, and how to check for yourself.</p>
+      <p class="lede">What Alba does, what it doesn't, and how to check it yourself.</p>
       <div class="facts">
         <div>
           <h3>No Internet connection</h3>
-          <p>Alba doesn't request the <code>INTERNET</code> permission, so Android blocks all network access. Nothing leaves your phone.</p>
-          <p>The three permissions it does request, and why:</p>
+          <p>Alba does not request the <code>INTERNET</code> permission. The three permissions it does request, and why:</p>
           <ul class="perms">
             <li><code>READ_CONTACTS</code><br>contact search, if you turn it on</li>
             <li><code>POST_NOTIFICATIONS</code><br>timer end, intention reminder</li>
-            <li><code>SCHEDULE_EXACT_ALARM</code><br>on-time timer</li>
+            <li><code>REQUEST_DELETE_PACKAGES</code><br>uninstall from the long-press menu, when you ask for it; you always confirm in Android's own dialog</li>
           </ul>
-          <pre><code>aapt2 dump permissions \\
-  alba-launcher-1.3.1.apk</code></pre>
+          <p>The command below also prints <code>DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</code>: an internal Alba permission, added automatically by AndroidX to protect its receivers. It grants no access.</p>
+          <pre><code>aapt2 dump permissions \
+  alba-launcher-2.0.0.apk</code></pre>
         </div>
         <div>
-          <h3>Why the source code is private</h3>
-          <p>To prevent copies being republished under another name with ads or trackers. One publisher, one signature.</p>
-          <p>You don't need the code to check what matters: permissions and signature can be read straight from the APK.</p>
+          <h3>Why the code stays private</h3>
+          <p>To prevent copies republished under another name with ads or trackers. One publisher, one signature.</p>
+          <p>You don't need the code to check the essentials: permissions and signature can be read straight from the APK.</p>
         </div>
         <div id="install">
           <h3>Install</h3>
           <ol>
             <li>Open the downloaded file and allow installs from your browser or file manager.</li>
-            <li>If Google Play Protect shows a warning, tap “More details”, then “Install anyway”. This is the usual warning for apps installed outside the Play Store.</li>
-            <li>Go back to your home screen and choose Alba as the default app.</li>
+            <li>If Google Play Protect shows a warning: tap “More details”, then “Install anyway”. It is the usual warning for an app installed outside the Play Store.</li>
+            <li>Go back to the home screen and choose Alba as your default home app.</li>
           </ol>
-          <p>Alba doesn't check for updates itself, since it has no Internet access. Check back here from time to time, or let Obtainium track new versions.</p>
         </div>
       </div>
+    </section>
+
+    <section class="wrap" aria-labelledby="community">
+      <h2 id="community">A problem, an idea?</h2>
+      <p class="lede">Calm, precise feedback is very welcome.</p>
+      <ul class="links">
+        <li><a class="badge" href="https://github.com/Exyneel27/alba-launcher/issues">Open an issue on GitHub</a></li>
+        <!-- PLACEHOLDER: XDA thread for 1.2, replace with the 2.0 thread if there is one. -->
+        <li><a class="badge" href="https://xdaforums.com/t/app-12-alba-launcher-v1-2-thumb-first-calm-adhd-100-offline-no-internet-perm.4811721/">Discuss on XDA Forums</a></li>
+      </ul>
     </section>
   </main>
 
   <footer class="wrap">
-    <p>A problem or an idea? <a href="https://github.com/Exyneel27/alba-launcher/issues">Open an issue on GitHub</a>.</p>
-    <p>This page loads no external fonts, scripts or services.</p>
+    <p>This page loads no fonts, no trackers and no external services.</p>
+    <p><a href="privacy.html">Privacy policy</a></p>
+    <p class="wink">What comes next is prepared in calm.</p>
   </footer>
 
   <script>
-    // Mouvement réduit : la démonstration ne démarre que sur demande.
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const v = document.getElementById('demo');
-      v.removeAttribute('autoplay'); v.pause(); v.controls = true;
+    // Videos: never all at once, and only one version at a time (the active mode's). Hover (mouse) or tap to play.
+    {
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const hover = matchMedia('(hover: hover) and (pointer: fine)').matches;
+      const LANG = document.documentElement.lang;
+      const focusOn = () => document.getElementById('espace-focus').checked;
+      const boxes = [...document.querySelectorAll('.playable')];
+      const shown = b => b.querySelector(focusOn() ? '.v-focus' : '.v-daily');
+      const hidden = b => b.querySelector(focusOn() ? '.v-daily' : '.v-focus');
+      const rest = v => { if (v.readyState >= 1) v.currentTime = +v.dataset.still || 0; }; // au repos, la vidéo montre son image-clé (celle du poster)
+      const stop = b => { b.querySelectorAll('video').forEach(v => { v.pause(); rest(v); }); b.classList.remove('playing'); };
+      const play = b => { boxes.forEach(o => o !== b && stop(o)); b.classList.add('playing'); const v = shown(b); v.currentTime = 0; v.play().catch(() => {}); };
+      if (!still) {
+        for (const b of boxes) {
+          b.querySelectorAll('video').forEach(v => { v.controls = false; });
+          if (hover) {
+            b.addEventListener('pointerenter', () => play(b)); b.addEventListener('pointerleave', () => stop(b));
+            // Keyboard: the phone becomes a focusable button; Enter / Space plays or stops, keyboard focus plays like hover.
+            const t = (b.querySelector('.v-daily').getAttribute('aria-label') || '').trim();
+            b.tabIndex = 0; b.setAttribute('role', 'button'); b.setAttribute('aria-pressed', 'false');
+            b.setAttribute('aria-label', (LANG === 'fr' ? 'Lire la vidéo : ' : 'Play video: ') + t);
+            new MutationObserver(() => b.setAttribute('aria-pressed', b.classList.contains('playing'))).observe(b, { attributes: true, attributeFilter: ['class'] });
+            b.addEventListener('focusin', () => { if (b.matches(':focus-visible') && !b.classList.contains('playing')) play(b); });
+            b.addEventListener('focusout', () => stop(b));
+            b.addEventListener('keydown', e => {
+              if (e.target !== b || (e.key !== 'Enter' && e.key !== ' ')) return;
+              e.preventDefault();
+              b.classList.contains('playing') ? stop(b) : play(b);
+            });
+          }
+          else b.addEventListener('click', () => (b.classList.contains('playing') ? stop(b) : play(b)));
+        }
+        // Switching Daily / Focus mid-playback: the visible version resumes at the same second, the other stops.
+        document.querySelectorAll('.mode input').forEach(r => r.addEventListener('change', () => {
+          for (const b of boxes) {
+            if (!b.classList.contains('playing')) continue;
+            const on = shown(b), off = hidden(b);
+            off.pause(); on.currentTime = off.currentTime; rest(off); on.play().catch(() => {});
+          }
+        }));
+      }
     }
-    // Pilule de verre sous les captures (mobile) : position et longueur suivent le défilement.
-    const shots = document.querySelector('.shots'), rail = document.querySelector('.rail');
-    const sync = () => {
-      const max = shots.scrollWidth - shots.clientWidth;
-      rail.style.setProperty('--size', max > 0 ? shots.clientWidth / shots.scrollWidth : 1);
-      rail.style.setProperty('--pos', max > 0 ? shots.scrollLeft / max : 0);
-    };
-    shots.addEventListener('scroll', sync, { passive: true });
-    addEventListener('resize', sync);
-    sync();
+    // Sliding on the pill: the finger (or mouse) picks Daily or Focus depending on the side it is on.
+    // A plain tap on a label works as before; so do the keyboard arrows (native radio buttons).
+    {
+      const pill = document.querySelector('.mode');
+      const quotidien = document.getElementById('espace-quotidien'), focus = document.getElementById('espace-focus');
+      let down = false;
+      const follow = e => {
+        const r = pill.getBoundingClientRect();
+        const want = e.clientX > r.left + r.width / 2 ? focus : quotidien;
+        if (!want.checked) { want.checked = true; want.dispatchEvent(new Event('change', { bubbles: true })); }
+      };
+      pill.addEventListener('pointerdown', e => { if (e.button === 0) down = true; });
+      addEventListener('pointermove', e => { if (down) follow(e); }, { passive: true });
+      addEventListener('pointerup', () => { down = false; });
+      addEventListener('pointercancel', () => { down = false; });
+    }
+    // Subtle haptic feedback (phone and tablet, never with reduced motion). The web API only offers short
+    // pulses: it does not exist on iPhone / iPad, and Android may ignore it without a recent gesture.
+    if (navigator.vibrate && matchMedia('(hover: none)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const tick = ms => navigator.vibrate(ms);
+      document.querySelectorAll('.mode input').forEach(r => r.addEventListener('change', () => tick(10)));  // the pill switches
+      document.querySelectorAll('.playable').forEach(b => b.addEventListener('click', () => tick(6)));       // play / stop
+      document.querySelectorAll('a.download, .badge, .lang').forEach(a => a.addEventListener('click', () => tick(6)));
+      const rail = document.querySelector('.showcase');                                                       // a notch for each phone
+      if (rail) {
+        let last = -1, t;
+        const snap = () => {
+          const i = Math.round(rail.scrollLeft / (rail.children[1] ? rail.children[1].offsetLeft - rail.children[0].offsetLeft : 1));
+          if (last >= 0 && i !== last) tick(5);
+          last = i;
+        };
+        snap();
+        rail.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(snap, 120); }, { passive: true });
+      }
+    }
+    // Raking light: desktop with a mouse only, never with reduced motion.
+    // A page halo follows the cursor gently; each glass card lights its hairline under it.
+    if (matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
+      const torch = document.querySelector('.torch');
+      const glass = [...document.querySelectorAll('.glass')];
+      const inFocus = () => document.getElementById('espace-focus').checked;
+      let tx = 0, ty = 0, x = 0, y = 0, run = false;
+      const frame = () => {
+        x += (tx - x) * 0.14; y += (ty - y) * 0.14;
+        if (inFocus()) { torch.style.setProperty('--mx', x + 'px'); torch.style.setProperty('--my', y + 'px'); } // the halo only exists in Focus: in Daily, only the card rims follow
+        for (const g of glass) {
+          const r = g.getBoundingClientRect();
+          if (r.bottom < -300 || r.top > innerHeight + 300) continue;
+          g.style.setProperty('--cx', x - r.left + 'px'); g.style.setProperty('--cy', y - r.top + 'px');
+        }
+        run = Math.abs(tx - x) + Math.abs(ty - y) > 0.5;
+        if (run) requestAnimationFrame(frame);
+      };
+      addEventListener('pointermove', e => {
+        tx = e.clientX; ty = e.clientY;
+        if (!torch.classList.contains('on')) { x = tx; y = ty; torch.classList.add('on'); }
+        if (!run) { run = true; requestAnimationFrame(frame); }
+      }, { passive: true });
+      // Scrolling without moving the mouse: card rims must follow. One frame, then rest.
+      addEventListener('scroll', () => {
+        if (!run && torch.classList.contains('on')) { run = true; requestAnimationFrame(frame); }
+      }, { passive: true });
+      document.querySelectorAll('.mode input').forEach(r => r.addEventListener('change', () => { if (!run && torch.classList.contains('on')) { run = true; requestAnimationFrame(frame); } }));
+      document.documentElement.addEventListener('mouseleave', () => torch.classList.remove('on'));
+    }
+    // Copy by click or keyboard (Tab, then Enter or Space): fingerprints and commands. The feedback (data-copied) lasts 1.5 s.
+    {
+      for (const el of document.querySelectorAll('.hash:not(.todo), pre code')) {
+        let t;
+        const text = () => el.textContent.trim();
+        const label = copied => el.setAttribute('aria-label', (copied ? 'Copied: ' : 'Copy: ') + text());
+        el.tabIndex = 0; el.setAttribute('role', 'button'); label(false);
+        const copy = () => navigator.clipboard?.writeText(text()).then(() => {
+          el.dataset.copied = 'true'; label(true); clearTimeout(t);
+          t = setTimeout(() => { delete el.dataset.copied; label(false); }, 1500);
+        }, () => {});
+        el.addEventListener('click', () => {
+          const sel = getSelection().toString().trim();
+          if (sel && sel !== text()) return; // a partial selection is in progress: do not interfere
+          copy();
+        });
+        el.addEventListener('keydown', e => {
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          e.preventDefault(); copy();
+        });
+      }
+    }
   </script>
 </body>
 </html>
