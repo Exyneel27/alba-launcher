@@ -5,11 +5,11 @@
 <p align="center">Un écran d'accueil Android calme, pensé pour le pouce.</p>
 
 <p align="center">
-<img src="https://img.shields.io/badge/Android-12%E2%80%9317-5e3b6c?style=flat-square" alt="Android 12 à 17">
-<img src="https://img.shields.io/badge/100%25-hors%20ligne-5e3b6c?style=flat-square" alt="100 % hors ligne">
-<img src="https://img.shields.io/badge/z%C3%A9ro-pub-5e3b6c?style=flat-square" alt="Zéro pub">
-<img src="https://img.shields.io/badge/aucune-permission%20INTERNET-5e3b6c?style=flat-square" alt="Aucune permission INTERNET">
-<img src="https://img.shields.io/badge/APK-~4%2C1%20Mo-5e3b6c?style=flat-square" alt="APK d'environ 4,1 Mo">
+<img src="https://img.shields.io/badge/Android-12%E2%80%9317-d9b779?style=flat-square&labelColor=14161b" alt="Android 12 à 17">
+<img src="https://img.shields.io/badge/100%25-hors%20ligne-d9b779?style=flat-square&labelColor=14161b" alt="100 % hors ligne">
+<img src="https://img.shields.io/badge/z%C3%A9ro-pub-d9b779?style=flat-square&labelColor=14161b" alt="Zéro pub">
+<img src="https://img.shields.io/badge/aucune-permission%20INTERNET-d9b779?style=flat-square&labelColor=14161b" alt="Aucune permission INTERNET">
+<img src="https://img.shields.io/badge/APK-~4%2C1%20Mo-d9b779?style=flat-square&labelColor=14161b" alt="APK d'environ 4,1 Mo">
 </p>
 
 <p align="center">

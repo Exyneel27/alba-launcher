@@ -5,11 +5,11 @@
 <p align="center">A calm Android home screen, built for your thumb.</p>
 
 <p align="center">
-<img src="https://img.shields.io/badge/Android-12%E2%80%9317-5e3b6c?style=flat-square" alt="Android 12–17">
-<img src="https://img.shields.io/badge/100%25-Offline-5e3b6c?style=flat-square" alt="100% Offline">
-<img src="https://img.shields.io/badge/Zero-Ads-5e3b6c?style=flat-square" alt="Zero Ads">
-<img src="https://img.shields.io/badge/No-INTERNET%20permission-5e3b6c?style=flat-square" alt="No INTERNET permission">
-<img src="https://img.shields.io/badge/APK-~4.1%20MB-5e3b6c?style=flat-square" alt="APK about 4.1 MB">
+<img src="https://img.shields.io/badge/Android-12%E2%80%9317-d9b779?style=flat-square&labelColor=14161b" alt="Android 12–17">
+<img src="https://img.shields.io/badge/100%25-Offline-d9b779?style=flat-square&labelColor=14161b" alt="100% Offline">
+<img src="https://img.shields.io/badge/Zero-Ads-d9b779?style=flat-square&labelColor=14161b" alt="Zero Ads">
+<img src="https://img.shields.io/badge/No-INTERNET%20permission-d9b779?style=flat-square&labelColor=14161b" alt="No INTERNET permission">
+<img src="https://img.shields.io/badge/APK-~4.1%20MB-d9b779?style=flat-square&labelColor=14161b" alt="APK about 4.1 MB">
 </p>
 
 <p align="center">
