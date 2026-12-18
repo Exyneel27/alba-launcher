@@ -460,3 +460,7 @@ section[aria-labelledby="chapitres"]::before, #telecharger::before, section[aria
 
 /* Un nom de permission très long passe à la ligne plutôt que de coller au bord de l'écran. */
 code { overflow-wrap: anywhere; }
+
+/* Bannière 2.0 : image large, coins arrondis comme les cartes, sans ombre ajoutée. */
+.banner { margin-block: 3rem; }
+.banner img { display: block; width: 100%; height: auto; border-radius: 1.75rem; }
