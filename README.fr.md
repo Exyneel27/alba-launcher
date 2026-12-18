@@ -8,7 +8,7 @@
 <img src="https://img.shields.io/badge/Android-12%E2%80%9317-5e3b6c?style=flat-square" alt="Android 12 à 17">
 <img src="https://img.shields.io/badge/100%25-hors%20ligne-5e3b6c?style=flat-square" alt="100 % hors ligne">
 <img src="https://img.shields.io/badge/z%C3%A9ro-pub-5e3b6c?style=flat-square" alt="Zéro pub">
-<img src="https://img.shields.io/badge/APK-~3%2C7%20Mo-5e3b6c?style=flat-square" alt="APK d'environ 3,7 Mo">
+<img src="https://img.shields.io/badge/APK-~4%2C1%20Mo-5e3b6c?style=flat-square" alt="APK d'environ 4,1 Mo">
 </p>
 
 <p align="center">
@@ -72,17 +72,17 @@ Le verre dépoli est utilisé avec parcimonie pour laisser respirer votre fond d
 
 ## Télécharger
 
-[**Alba 1.3.1** (APK, Android 12 à 17, 3,7 Mo)](https://github.com/Exyneel27/alba-launcher/releases/tag/v1.3.1)
+[**Alba 2.0.0** (APK, Android 12 à 17, 4,1 Mo)](https://github.com/Exyneel27/alba-launcher/releases/tag/v2.0.0)
 
 | | SHA-256 |
 |---|---|
-| `alba-launcher-1.3.1.apk` | `10ac52e5c56f4b212f47d6644017e9a34ac5ad3b76138bc90c71311c3e94c54c` |
+| `alba-launcher-2.0.0.apk` | `660a34e7bb3fb8c1d903631e6d357b061f85eb57a33f18e3c931d160c48c0e26` |
 | Certificat de signature | `231d8ac99eb3aec0142dcd91ceb78961838c223e3b8d42a7b788b185903187c8` |
 
 ```sh
-sha256sum alba-launcher-1.3.1.apk
-apksigner verify --print-certs alba-launcher-1.3.1.apk
-aapt2 dump permissions alba-launcher-1.3.1.apk
+sha256sum alba-launcher-2.0.0.apk
+apksigner verify --print-certs alba-launcher-2.0.0.apk
+aapt2 dump permissions alba-launcher-2.0.0.apk
 ```
 
 Alba ne cherche pas elle-même ses mises à jour, puisqu'elle n'a pas accès à Internet. Repassez de temps en temps sur la page des [versions](https://github.com/Exyneel27/alba-launcher/releases), ou laissez [Obtainium](https://github.com/ImranR98/Obtainium) suivre les nouvelles versions.
@@ -91,7 +91,7 @@ Discussion et astuces sur [XDA Forums](https://xdaforums.com/t/app-12-alba-launc
 
 ## Transparence
 
-- **Aucune permission `INTERNET`** : Android interdit tout échange réseau à Alba. Permissions demandées : `READ_CONTACTS` (recherche de contacts, si vous l'activez), `POST_NOTIFICATIONS` (fin du minuteur, rappel d'intention), `SCHEDULE_EXACT_ALARM` (minuteur à l'heure exacte).
+- **Aucune permission `INTERNET`** : Android interdit tout échange réseau à Alba. Permissions demandées : `READ_CONTACTS` (recherche de contacts, si vous l'activez), `POST_NOTIFICATIONS` (fin du minuteur, rappel d'intention), `REQUEST_DELETE_PACKAGES` (désinstallation depuis le menu d'appui long, sur votre demande).
 - **Code source privé**, pour éviter les copies republiées avec des publicités ou des pisteurs. Les permissions et la signature se vérifient directement dans l'APK.
 - **Installation** : si Google Play Protect affiche un avertissement, touchez « Plus de détails », puis « Installer quand même ».
 

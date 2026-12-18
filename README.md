@@ -8,7 +8,7 @@
 <img src="https://img.shields.io/badge/Android-12%E2%80%9317-5e3b6c?style=flat-square" alt="Android 12–17">
 <img src="https://img.shields.io/badge/100%25-Offline-5e3b6c?style=flat-square" alt="100% Offline">
 <img src="https://img.shields.io/badge/Zero-Ads-5e3b6c?style=flat-square" alt="Zero Ads">
-<img src="https://img.shields.io/badge/APK-~3.7%20MB-5e3b6c?style=flat-square" alt="APK about 3.7 MB">
+<img src="https://img.shields.io/badge/APK-~3.7%20MB-5e3b6c?style=flat-square" alt="APK about 4.1 MB">
 </p>
 
 <p align="center">
@@ -72,17 +72,17 @@ Frosted glass is used sparingly so your wallpaper can breathe, and every transit
 
 ## Download
 
-[**Alba 1.3.1** (APK, Android 12 to 17, 3.7 MB)](https://github.com/Exyneel27/alba-launcher/releases/tag/v1.3.1)
+[**Alba 2.0.0** (APK, Android 12 to 17, 4.1 MB)](https://github.com/Exyneel27/alba-launcher/releases/tag/v2.0.0)
 
 | | SHA-256 |
 |---|---|
-| `alba-launcher-1.3.1.apk` | `10ac52e5c56f4b212f47d6644017e9a34ac5ad3b76138bc90c71311c3e94c54c` |
+| `alba-launcher-2.0.0.apk` | `660a34e7bb3fb8c1d903631e6d357b061f85eb57a33f18e3c931d160c48c0e26` |
 | Signing certificate | `231d8ac99eb3aec0142dcd91ceb78961838c223e3b8d42a7b788b185903187c8` |
 
 ```sh
-sha256sum alba-launcher-1.3.1.apk
-apksigner verify --print-certs alba-launcher-1.3.1.apk
-aapt2 dump permissions alba-launcher-1.3.1.apk
+sha256sum alba-launcher-2.0.0.apk
+apksigner verify --print-certs alba-launcher-2.0.0.apk
+aapt2 dump permissions alba-launcher-2.0.0.apk
 ```
 
 Alba doesn't check for updates itself, since it has no Internet access. Check the [Releases](https://github.com/Exyneel27/alba-launcher/releases) page from time to time, or let [Obtainium](https://github.com/ImranR98/Obtainium) track new versions.
@@ -91,7 +91,7 @@ Discussion and tips on [XDA Forums](https://xdaforums.com/t/app-12-alba-launcher
 
 ## Transparency
 
-- **No `INTERNET` permission**: Android blocks all network access for Alba. Requested permissions: `READ_CONTACTS` (contact search, if you turn it on), `POST_NOTIFICATIONS` (timer end, intention reminder), `SCHEDULE_EXACT_ALARM` (on-time timer).
+- **No `INTERNET` permission**: Android blocks all network access for Alba. Requested permissions: `READ_CONTACTS` (contact search, if you turn it on), `POST_NOTIFICATIONS` (timer end, intention reminder), `REQUEST_DELETE_PACKAGES` (uninstall from the long-press menu, on your request).
 - **Private source code**, to prevent copies republished with ads or trackers. Permissions and signature can be checked straight from the APK.
 - **Installing**: if Google Play Protect shows a warning, tap “More details”, then “Install anyway”.
 
