@@ -104,7 +104,7 @@ aapt2 dump permissions alba-launcher-2.0.0.apk
 
 Alba ne cherche pas elle-même ses mises à jour, puisqu'elle n'a pas accès à Internet. Repassez de temps en temps sur la page des [versions](https://github.com/Exyneel27/alba-launcher/releases), ou laissez [Obtainium](https://github.com/ImranR98/Obtainium) suivre les nouvelles versions.
 
-Discussion et astuces sur [XDA Forums](https://xdaforums.com/t/app-12-alba-launcher-v1-2-thumb-first-calm-adhd-100-offline-no-internet-perm.4811721/).
+Discussion et astuces sur [XDA Forums](https://xdaforums.com/t/app-12-alba-launcher-2-0-obsidian-a-home-screen-made-for-your-thumb-calm-glassy-100-offline-no-internet-permission.4811721/).
 
 ## Transparence
 
