@@ -89,17 +89,17 @@ Le verre dépoli est utilisé avec parcimonie pour laisser respirer votre fond d
 
 ## Télécharger
 
-[**Alba 2.0.0** (APK, Android 12 à 17, 4,1 Mo)](https://github.com/Exyneel27/alba-launcher/releases/tag/v2.0.0)
+[**Alba 2.0.1** (APK, Android 12 à 17, 4,1 Mo)](https://github.com/Exyneel27/alba-launcher/releases/tag/v2.0.1)
 
 | | SHA-256 |
 |---|---|
-| `alba-launcher-2.0.0.apk` | `660a34e7bb3fb8c1d903631e6d357b061f85eb57a33f18e3c931d160c48c0e26` |
+| `alba-launcher-2.0.1.apk` | `0047f517bdaadb5d53fce9cfe32646e55dcb7c336703c583ae7f8be4e0ba5334` |
 | Certificat de signature | `231d8ac99eb3aec0142dcd91ceb78961838c223e3b8d42a7b788b185903187c8` |
 
 ```sh
-sha256sum alba-launcher-2.0.0.apk
-apksigner verify --print-certs alba-launcher-2.0.0.apk
-aapt2 dump permissions alba-launcher-2.0.0.apk
+sha256sum alba-launcher-2.0.1.apk
+apksigner verify --print-certs alba-launcher-2.0.1.apk
+aapt2 dump permissions alba-launcher-2.0.1.apk
 ```
 
 Alba ne cherche pas elle-même ses mises à jour, puisqu'elle n'a pas accès à Internet. Repassez de temps en temps sur la page des [versions](https://github.com/Exyneel27/alba-launcher/releases), ou laissez [Obtainium](https://github.com/ImranR98/Obtainium) suivre les nouvelles versions.
